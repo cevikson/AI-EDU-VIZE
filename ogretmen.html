@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Öğretmen Sayfası — 5. Sınıf Bilişim: Yapay Zekâ Atölyesi</title>
+    <style>
+        :root {
+            --ink: #0F172A;
+            --muted: #334155;
+            --border: #94A3B8;
+            --bg: #F8FAFC;
+            --accent: #1D4ED8;
+            --accent-bg: #EFF6FF;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+            line-height: 1.55;
+            color: var(--ink);
+            background: var(--bg);
+        }
+
+        header {
+            background: #0F172A;
+            color: #FFFFFF;
+            padding: 18px 24px;
+        }
+
+        header .wrap {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.4rem;
+        }
+
+        .wrap {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 18px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 44px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: 2px solid #FFFFFF;
+            background: #1D4ED8;
+            color: #FFFFFF;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn.sec {
+            background: #FFFFFF;
+            color: #0F172A;
+        }
+
+        main {
+            padding: 24px 0 40px;
+        }
+
+        section {
+            background: #FFFFFF;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 1.25rem;
+            color: var(--accent);
+            border-bottom: 2px solid #DBEAFE;
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            margin: 16px 0 8px;
+            font-size: 1.05rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 0.95rem;
+        }
+
+        th,
+        td {
+            border: 1.5px solid #94A3B8;
+            padding: 9px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--accent-bg);
+        }
+
+        .blank-line {
+            border-bottom: 1.5px dashed #475569;
+            height: 26px;
+            margin: 6px 0;
+        }
+
+        .box-list {
+            list-style: none;
+            padding: 0;
+            margin: 8px 0;
+        }
+
+        .box-list li {
+            padding: 7px 10px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .chk {
+            white-space: nowrap;
+            font-weight: 700;
+        }
+
+        .note {
+            background: #FEF9C3;
+            border: 2px solid #CA8A04;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 0.95rem;
+        }
+
+        .page-break {
+            page-break-before: always;
+            break-before: page;
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 14mm;
+        }
+
+        @media print {
+            body {
+                background: #FFFFFF;
+                color: #000000;
+            }
+
+            header,
+            .no-print {
+                display: none !important;
+            }
+
+            main {
+                padding: 0;
+            }
+
+            section {
+                border: 1px solid #000000;
+                border-radius: 0;
+                box-shadow: none;
+                break-inside: avoid;
+            }
+
+            h2 {
+                color: #000000;
+                border-color: #000000;
+            }
+
+            th {
+                background: #F1F5F9;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap">
+            <h1>Öğretmen Sayfası — Yapay Zekâ Atölyesi (BTY.5.1.4)</h1>
+            <div class="actions no-print">
+                <button class="btn" type="button" onclick="window.print()">Ders Planı / Çalışma Kâğıdını Yazdır</button>
+                <a class="btn sec" href="./index.html">Öğrenci Uygulamasına Dön</a>
+            </div>
+        </div>
+    </header>
+    <main class="wrap">
+        <section>
+            <h2>1. Ders Planı Özeti (40 + 40 Dakika)</h2>
+            <table>
+                <tr>
+                    <th>Ders / Sınıf</th>
+                    <td>Bilişim Teknolojileri ve Yazılım — 5. Sınıf (10–11 yaş)</td>
+                </tr>
+                <tr>
+                    <th>Kazanım</th>
+                    <td><strong>MEB TYMM BTY.5.1.4:</strong> Yapay zekâ ile ilgili temel kavramları ve özellikleri
+                        sorgulayabilme</td>
+                </tr>
+                <tr>
+                    <th>Ön Koşullar</th>
+                    <td>Temel bilgisayar/tablet kullanımı, tarayıcıda düğme tıklama</td>
+                </tr>
+                <tr>
+                    <th>Materyaller</th>
+                    <td><code>index.html</code> (çevrimdışı tek dosya), <code>1116.mp4</code>,
+                        <code>captions.vtt</code>, aşağıdaki yazdırılabilir çalışma kâğıdı
+                    </td>
+                </tr>
+                <tr>
+                    <th>Erişilebilirlik</th>
+                    <td>Uygulama; klavye ile tam gezinme, ekran okuyucu uyumu, %100–200 yazı boyutu, Atkinson
+                        Hyperlegible / OpenDyslexic yazı tipi, sakin mod, okuma cetveli ve sesli okuma içerir. Kişisel
+                        veri toplamaz; ilerleme yalnız tarayıcıda (<code>localStorage</code>) tutulur.</td>
+                </tr>
+            </table>
+            <h3>Süre ve Etkinlik Dağılımı</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bölüm</th>
+                        <th>Süre</th>
+                        <th>Uygulama Adımları</th>
+                        <th>Öğretmen Rolü</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>1. Giriş</strong></td><td>15 dk</td><td>Kerem’in videosu, Merak Sorusu, Neden Öğreniyoruz?, Önbilgiler, 2 Ön Soru</td><td>Tartışma başlatma, ön kavram yanılgılarını not alma</td></tr>
+                    <tr><td><strong>2. Sunuş</strong></td><td>25 dk</td><td>YZ Nedir?, YZ Örneği / YZ Değil, Nasıl Öğrenir? (etiketleme + önyargı), Kerem Neden Yanıldı? (sohbet botu tahmini), 4 Etik İlke + Deepfake, Ara Özet</td><td>Kavramları somut örneklerle pekiştirme, deepfake ve yetişkin izni vurgusu</td></tr>
+                    <tr><td><strong>3. Alıştırma</strong></td><td>25 dk</td><td>Etkinlik 1 (Sınıflandırma), 2 (Şema), 3 (Bulmaca), 4 (Kendi Modelini Eğit)</td><td>İsteyen öğrencilerle dengesiz veri / önyargı deneyi yaptırma</td></tr>
+                    <tr><td><strong>4. Değerlendirme</strong></td><td>15 dk</td><td>Kavram Haritası, 6 Senaryoluk Son Test, Öz Değerlendirme ve Belge</td><td>Yanlış yapılan senaryolara dönüşleri takip etme, çalışma kâğıdıyla pekiştirme</td></tr>
+                </tbody>
+            </table>
+            <p class="note"><strong>Kapsayıcılık Notu:</strong> Sesli okuma kullanan öğrencilere kulaklık sağlanması,
+                dikkat hassasiyeti olan öğrenciler için <em>Sakin Mod</em>un açılması ve okuma güçlüğü yaşayan
+                öğrenciler için <em>Basit Anlatım</em> + <em>Okuma Cetveli</em> seçeneklerinin tanıtılması önerilir.</p>
+        </section>
+
+        <section class="page-break">
+            <h2>2. Öğrenci Çalışma Kâğıdı (Yazdırılabilir — A4)</h2>
+            <p><strong>Adı Soyadı / Kod:</strong> ___________________________ &nbsp;&nbsp; <strong>Sınıf:</strong>
+                _________ &nbsp;&nbsp; <strong>Tarih:</strong> ____ / ____ / 202__</p>
+
+            <h3>A. Yapay Zekâ Örneği mi, Yapay Zekâ Değil mi? (İşaretle)</h3>
+            <ul class="box-list">
+                <li><span>1. İzlediğin videoya göre yeni video öneren platform</span><span class="chk">[ ] YZ &nbsp; [ ]
+                        Değil</span></li>
+                <li><span>2. Hareket algılayınca açılan otomatik market kapısı</span><span class="chk">[ ] YZ &nbsp; [ ]
+                        Değil</span></li>
+                <li><span>3. Sesli komutla alarm kuran asistan</span><span class="chk">[ ] YZ &nbsp; [ ] Değil</span>
+                </li>
+                <li><span>4. Dört işlem yapan klasik hesap makinesi</span><span class="chk">[ ] YZ &nbsp; [ ]
+                        Değil</span></li>
+                <li><span>5. Fotoğraftaki kediyi tanıyan kamera</span><span class="chk">[ ] YZ &nbsp; [ ] Değil</span>
+                </li>
+                <li><span>6. Su kaynayınca kapanan su ısıtıcısı</span><span class="chk">[ ] YZ &nbsp; [ ] Değil</span>
+                </li>
+            </ul>
+
+            <h3>B. Yapay Zekânın 3 Adımlık Öğrenme Sürecini Sırala (1, 2, 3 yaz)</h3>
+            <p>( ___ ) Tahmin ve cevap üretme &nbsp;&nbsp;&nbsp; ( ___ ) Veri toplama ve etiketleme &nbsp;&nbsp;&nbsp; (
+                ___ ) Eğitim ve örüntü bulma</p>
+
+            <h3>C. Kısa Senaryolar</h3>
+            <p><strong>1.</strong> Bir sohbet botu sana “Türkiye’nin en yüksek dağı Erciyes’tir” dedi. Bu bilgiyi
+                kullanmadan önce ne yaparsın ve hangi kaynaktan doğrularsın?</p>
+            <div class="blank-line"></div>
+            <div class="blank-line"></div>
+            <p><strong>2.</strong> İnternette bir ünlünün çok garip bir konuşma yaptığı video gördün (deepfake
+                olabilir). Hangi iki adımı uygularsın?</p>
+            <div class="blank-line"></div>
+            <div class="blank-line"></div>
+        </section>
+
+        <section>
+            <h2>3. Cevap Anahtarı (Öğretmen İçin)</h2>
+            <p><strong>A:</strong> 1: YZ · 2: Değil · 3: YZ · 4: Değil · 5: YZ · 6: Değil</p>
+            <p><strong>B:</strong> ( 3 ) Tahmin ve cevap üretme · ( 1 ) Veri toplama ve etiketleme · ( 2 ) Eğitim ve
+                örüntü bulma</p>
+            <p><strong>C1:</strong> Doğrudan ödeve yazmam; ders kitabı, ansiklopedi veya öğretmen gibi güvenilir
+                kaynaklardan kontrol ederim (doğru bilgi Ağrı Dağı’dır).</p>
+            <p><strong>C2:</strong> Hemen inanmam/paylaşmam; videonun resmi haber kaynağından doğrularım ve şüpheli
+                bulursam bir yetişkine (öğretmen/aile) gösteririm.</p>
+        </section>
+    </main>
+</body>
+
+</html>
