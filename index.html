@@ -443,17 +443,17 @@
             color: #FFFFFF;
         }
 
-        .sg,
-        .stp {
-            display: flex;
+.mobile-steps-toggle { display: none; }
+
+        .sg {
+            display: none;
             flex-wrap: wrap;
             align-items: center;
             gap: 8px;
             margin: 8px 0 6px;
         }
 
-        .sg button,
-        .stp button {
+        .sg button {
             border: 2px solid rgba(255, 255, 255, 0.26);
             background: rgba(15, 23, 42, 0.8);
             color: #F1F5F9;
@@ -467,59 +467,404 @@
             transition: all .2s cubic-bezier(.2, .8, .2, 1);
         }
 
-        .sg button:hover:not(:disabled),
-        .stp button:hover:not(:disabled) {
+        .sg button:hover:not(:disabled) {
             transform: translateY(-2px);
             border-color: rgba(255, 255, 255, 0.35);
             color: #FFFFFF;
         }
 
-        .sg button:disabled,
-        .stp button:disabled {
+        .sg button:disabled {
             opacity: .35;
             box-shadow: none;
             transform: none;
         }
 
-        .sg button.on,
-        .stp button.on {
+        #teacher-mode.active {
+            background: linear-gradient(135deg, #EF4444, #B91C1C) !important;
+            border-color: #FCA5A5 !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 3px 0 #7F1D1D, 0 0 14px rgba(239, 68, 68, 0.42) !important;
+        }
+
+        .sg button.on {
             background: linear-gradient(135deg, #3B82F6, #1D4ED8) !important;
             border-color: #60A5FA !important;
             color: #FFFFFF !important;
             box-shadow: 0 3px 0 #1E3A8A, 0 0 14px rgba(59, 130, 246, 0.5) !important;
         }
 
-        .stp .dn {
-            background: rgba(16, 185, 129, 0.25) !important;
-            border-color: #10B981 !important;
-            color: #A7F3D0 !important;
+        .activity-layout {
+            display: grid;
+            grid-template-columns: 300px minmax(0, 1fr);
+            align-items: start;
+            gap: 20px;
+            width: 100%;
+            min-height: 0;
         }
 
-        .pr {
+        .activity-sidebar {
+            position: sticky;
+            top: 12px;
+            width: 300px;
+            min-height: 292px;
+            border: 2px solid rgba(148, 163, 184, 0.26);
+            border-radius: 18px;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+            padding: 16px 14px 14px;
+            max-height: calc(100vh - 180px);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+
+        .main-steps-nav {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .main-step-item {
+            margin-bottom: 4px;
+        }
+
+        .main-step-button {
+            width: 100%;
+            min-height: 52px;
+            border: 0;
+            border-radius: 12px;
+            background: transparent;
+            color: #CBD5E1;
             display: flex;
-            gap: 10px;
             align-items: center;
-            min-width: 0;
+            gap: 10px;
+            padding: 7px 8px;
+            text-align: left;
+            font: inherit;
+            font-size: 16px;
+            font-weight: 900;
+            cursor: pointer;
         }
 
-        .bar {
-            flex: 1;
-            min-width: 0;
-            height: 14px;
-            border: 2px solid rgba(255, 255, 255, 0.15);
+        .main-step-button:not(:disabled):hover {
+            background: rgba(59, 130, 246, 0.12);
+            color: #FFFFFF;
+        }
+
+        .main-step-button:focus-visible {
+            outline: 3px solid #FFFFFF;
+            outline-offset: 2px;
+            box-shadow: 0 0 0 6px #38BDF8;
+        }
+
+        .main-step-button:disabled {
+            cursor: not-allowed;
+            color: #94A3B8;
+        }
+
+        .main-step-button.active {
+            background: linear-gradient(135deg, #2563EB, #1D4ED8);
+            color: #FFFFFF;
+            box-shadow: 0 3px 0 #1E3A8A;
+        }
+
+        .main-step-number {
+            width: 34px;
+            height: 34px;
+            flex: 0 0 34px;
+            border: 2px solid #64748B;
+            border-radius: 50%;
+            background: #0F172A;
+            color: #E2E8F0;
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+        }
+
+        .main-step-button.active .main-step-number {
+            border-color: #BFDBFE;
+            background: #FFFFFF;
+            color: #1D4ED8;
+        }
+
+        .main-step-button.done {
+            color: #A7F3D0;
+        }
+
+        .main-step-button.done .main-step-number {
+            border-color: #34D399;
+            background: #065F46;
+            color: #FFFFFF;
+        }
+
+        .main-step-counter {
+            margin-left: auto;
             border-radius: 999px;
-            overflow: hidden;
-            background: rgba(15, 23, 42, 0.8);
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+            background: rgba(255, 255, 255, 0.16);
+            padding: 3px 7px;
+            font-size: 12px;
+            white-space: nowrap;
         }
 
-        .bar i {
+        .main-substep-list {
+            list-style: none;
+            margin: 2px 0 8px 25px;
+            padding: 4px 0 4px 18px;
+            border-left: 2px solid rgba(148, 163, 184, 0.38);
+        }
+
+        .main-substep-list.done-line {
+            border-left-color: #34D399;
+        }
+
+        .main-substep-item {
+            min-height: 44px;
+            position: relative;
+        }
+
+        .main-substep-button {
+            width: 100%;
+            min-height: 44px;
+            border: 0;
+            border-radius: 10px;
+            background: transparent;
+            color: #CBD5E1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 7px;
+            text-align: left;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .main-substep-button.active {
+            background: rgba(37, 99, 235, 0.28);
+            color: #FFFFFF;
+        }
+
+        .main-substep-button.done {
+            color: #A7F3D0;
+        }
+
+        .main-substep-button:disabled {
+            color: #94A3B8;
+            cursor: not-allowed;
+            opacity: 0.78;
+        }
+
+        .main-substep-button:focus-visible {
+            outline: 3px solid #FFFFFF;
+            outline-offset: 2px;
+            box-shadow: 0 0 0 6px #38BDF8;
+        }
+
+        .main-substep-number {
+            width: 24px;
+            height: 24px;
+            flex: 0 0 24px;
+            border: 2px solid #64748B;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #0F172A;
+            color: #E2E8F0;
+            font-size: 11px;
+        }
+
+        .main-substep-button.done .main-substep-number {
+            border-color: #34D399;
+            background: #065F46;
+            color: #FFFFFF;
+        }
+
+        .steps-drawer-backdrop {
+            display: none;
+        }
+
+        .activity-sidebar h3 {
+            margin: 0;
+            color: #FFFFFF;
+            font-size: 17px;
+            line-height: 1.2;
+        }
+
+        .side-progress {
+            margin: 0 0 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+        }
+
+        .side-progress-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 7px;
+            color: #E2E8F0;
+            font-size: 13px;
+        }
+
+        .side-progress-head b:last-child {
+            color: #A7F3D0;
+        }
+
+        .side-progress-track {
+            height: 10px;
+            border: 0;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.22);
+            overflow: hidden;
+        }
+
+        .side-progress-track i {
             display: block;
             height: 100%;
-            background: linear-gradient(90deg, #10B981, #34D399);
-            box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+            width: 0;
             border-radius: 999px;
-            transition: width .6s cubic-bezier(.34, 1.56, .64, 1);
+            background: linear-gradient(90deg, #10B981, #34D399);
+            transition: width .35s ease;
+        }
+
+        .activity-progress-text {
+            display: block;
+            margin: 4px 0 10px;
+            color: #A7F3D0;
+            font-size: 13px;
+        }
+
+        .substep-nav {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 0;
+        }
+
+        .substep-item {
+            position: relative;
+            min-height: 56px;
+        }
+
+        .substep-item:not(:last-child)::before {
+            content: "";
+            position: absolute;
+            left: 21px;
+            top: 44px;
+            bottom: -12px;
+            width: 2px;
+            background: rgba(148, 163, 184, 0.48);
+        }
+
+        .substep-item.done:not(:last-child)::before {
+            background: #34D399;
+        }
+
+        .substep-button {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            min-height: 44px;
+            height: 44px;
+            border: 0;
+            border-radius: 12px;
+            background: transparent;
+            color: #CBD5E1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 8px;
+            text-align: left;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .substep-button:not(:disabled):hover {
+            background: rgba(59, 130, 246, 0.12);
+            color: #FFFFFF;
+        }
+
+        .substep-button:focus-visible {
+            outline: 3px solid #FFFFFF;
+            outline-offset: 2px;
+            box-shadow: 0 0 0 6px #38BDF8;
+        }
+
+        .substep-button:disabled {
+            cursor: not-allowed;
+            color: #94A3B8;
+        }
+
+        .substep-number {
+            width: 30px;
+            height: 30px;
+            flex: 0 0 30px;
+            border: 2px solid #64748B;
+            border-radius: 50%;
+            background: #0F172A;
+            color: #E2E8F0;
+            display: grid;
+            place-items: center;
+            font-size: 12px;
+        }
+
+        .substep-button.active {
+            background: linear-gradient(135deg, #2563EB, #1D4ED8);
+            color: #FFFFFF;
+            box-shadow: 0 3px 0 #1E3A8A;
+        }
+
+        .substep-button.active .substep-number {
+            border-color: #BFDBFE;
+            background: #FFFFFF;
+            color: #1D4ED8;
+        }
+
+        .substep-button.done {
+            color: #A7F3D0;
+        }
+
+        .substep-button.done .substep-number {
+            border-color: #34D399;
+            background: #065F46;
+            color: #FFFFFF;
+        }
+
+        .substep-lock {
+            margin-left: auto;
+            font-size: 16px;
+        }
+
+        .activity-main {
+            min-width: 0;
+            width: 100%;
+        }
+
+        .substep-compact {
+            display: none;
+        }
+
+
+        #mobile-progress {
+            display: none;
+            height: 4px;
+            width: 100%;
+            margin: 6px 0 0;
+            background: rgba(148, 163, 184, 0.18);
+            overflow: hidden;
+        }
+
+        #mobile-progress i {
+            display: block;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #10B981, #34D399);
+            transition: width .35s ease;
         }
 
         #pc {
@@ -536,7 +881,33 @@
             overflow-x: hidden;
             display: flex;
             flex-direction: column;
+            justify-content: flex-start;
+            align-items: stretch;
             padding: 20px 24px;
+            min-height: 0;
+        }
+
+        main > .activity-layout {
+            flex: 1 1 auto;
+            height: 100%;
+            min-height: 0;
+            align-self: stretch;
+        }
+
+        main .activity-main {
+            height: 100%;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: visible;
+        }
+
+        main .activity-main > .w {
+            width: 100%;
+            margin: auto;
+            flex: 0 0 auto;
+            overflow: visible;
         }
 
         main::-webkit-scrollbar {
@@ -687,6 +1058,529 @@
             display: grid;
             gap: 14px;
             align-content: start;
+        }
+
+        .tm-workspace {
+            display: grid;
+            grid-template-columns: 300px minmax(0, 1fr);
+            grid-template-areas:
+                "steps steps"
+                "instruction instruction"
+                "robot cards";
+            gap: 16px;
+            width: 100%;
+        }
+
+        .tm-steps {
+            grid-area: steps;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .tm-step {
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: 2px solid #64748B;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.82);
+            color: #CBD5E1;
+            text-align: center;
+            font-size: 14px;
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+        }
+
+        .tm-step.active {
+            background: linear-gradient(135deg, #2563EB, #1D4ED8);
+            border-color: #60A5FA;
+            color: #FFFFFF;
+            box-shadow: 0 3px 0 #1E3A8A, 0 0 14px rgba(59, 130, 246, 0.45);
+        }
+
+        .tm-step.done {
+            background: rgba(16, 185, 129, 0.22);
+            border-color: #34D399;
+            color: #A7F3D0;
+        }
+
+        .tm-instruction {
+            grid-area: instruction;
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .tm-robot-column {
+            grid-area: robot;
+            position: relative;
+            min-height: 340px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .tm-speech {
+            position: relative;
+            width: min(290px, 100%);
+            min-height: 86px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 18px;
+            border: 3.5px solid #0F172A;
+            border-radius: 18px;
+            background: #FFFDF5;
+            color: #0F172A;
+            text-align: center;
+            box-shadow: 0 7px 0 #D97706;
+            margin: 0 0 20px;
+            animation: tmSpeechIn .28s ease-out, tmBreath 3.2s ease-in-out 0.28s infinite;
+        }
+
+        .tm-speech::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -16px;
+            transform: translateX(-50%);
+            border: 8px solid transparent;
+            border-top-color: #0F172A;
+        }
+
+        .tm-speech::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -11px;
+            z-index: 1;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: #FFFDF5;
+        }
+
+        .tm-robot {
+            position: relative;
+            width: 230px;
+            height: 210px;
+            border: 0;
+            border-radius: 24px;
+            background: transparent;
+            color: #0F172A;
+            display: grid;
+            place-items: center;
+            overflow: visible;
+            animation: tmRobotBreath 3.2s ease-in-out infinite;
+        }
+
+        .tm-robot::before,
+        .tm-robot::after {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 3px dashed transparent;
+            border-radius: 24px;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .tm-robot.ready::before,
+        .tm-robot.ready::after,
+        .tm-robot.tm-drag-over::before,
+        .tm-robot.tm-drag-over::after,
+        .tm-robot:hover::before,
+        .tm-robot:hover::after,
+        .tm-robot:focus-visible::before,
+        .tm-robot:focus-visible::after {
+            opacity: 1;
+            border-color: #38BDF8;
+            filter: drop-shadow(0 0 7px #38BDF8) drop-shadow(0 0 14px #2563EB);
+            animation: tmNeonSpin 3s linear infinite;
+        }
+
+        .tm-robot.ready::after,
+        .tm-robot:hover::after,
+        .tm-robot:focus-visible::after {
+            inset: 4px;
+            border-color: #34D399;
+            animation-direction: reverse;
+            animation-duration: 4.5s;
+        }
+
+        .tm-robot-image {
+            width: 190px;
+            height: 190px;
+            object-fit: contain;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tm-robot-fallback {
+            width: 150px;
+            height: 150px;
+            display: grid;
+            place-items: center;
+            font-size: 112px;
+            color: #2563EB;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tm-card-grid {
+            grid-area: cards;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            align-content: start;
+            min-width: 0;
+        }
+
+        .tm-card-grid.test-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .tm-card {
+            min-width: 0;
+            min-height: 190px;
+            padding: 12px;
+            border: 3.5px solid #CBD5E1;
+            border-radius: 18px;
+            background: #FFFFFF;
+            color: #0F172A;
+            box-shadow: 0 6px 0 #94A3B8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tm-card.selected {
+            border-color: #F59E0B;
+            box-shadow: 0 6px 0 #D97706, 0 0 18px rgba(245, 158, 11, 0.35);
+        }
+
+        .tm-card {
+            touch-action: none;
+            cursor: grab;
+            position: relative;
+            overflow: hidden;
+            transform: rotate(var(--tm-card-rot, 0deg));
+            transition: transform .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s ease, border-color .22s ease, opacity .22s ease;
+        }
+
+        .tm-card::after {
+            content: "";
+            position: absolute;
+            inset: 7px;
+            border: 2px dashed transparent;
+            border-radius: 12px;
+            pointer-events: none;
+            transition: border-color .18s ease, transform .18s ease;
+        }
+
+        .tm-card:hover:not(:disabled) {
+            transform: translateY(-5px) rotate(-1deg) scale(1.025);
+            border-color: #60A5FA;
+            box-shadow: 0 9px 0 #2563EB, 0 16px 24px rgba(37, 99, 235, 0.24);
+        }
+
+        .tm-card:hover:not(:disabled)::after {
+            border-color: rgba(59, 130, 246, 0.55);
+            transform: rotate(2deg);
+        }
+
+        .tm-card.selected {
+            border-color: #F59E0B;
+            box-shadow: 0 8px 0 #D97706, 0 0 22px rgba(245, 158, 11, 0.38);
+            transform: translateY(-3px) scale(1.045) rotate(1deg);
+        }
+
+        .tm-card:active {
+            cursor: grabbing;
+            transform: scale(.96) rotate(-2deg);
+        }
+
+        .tm-card.used {
+            animation: tmCardAccepted .42s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        @keyframes tmCardAccepted {
+            0% { transform: scale(1); }
+            45% { transform: scale(.82) rotate(-4deg); }
+            100% { transform: scale(.92); }
+        }
+
+        .tm-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: #F8FAFC;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .tm-card.used {
+            opacity: 0.45;
+        }
+
+        .tm-training-progress {
+            height: 16px;
+            border: 3px solid #0F172A;
+            border-radius: 999px;
+            background: #E2E8F0;
+            overflow: hidden;
+            box-shadow: 0 4px 0 #94A3B8;
+        }
+
+        .tm-training-progress i {
+            display: block;
+            height: 100%;
+            width: 0;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #2563EB, #38BDF8, #10B981);
+            transition: width 1.8s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .tm-training-modal {
+            max-width: 520px;
+        }
+
+        .tm-training-modal .modal-body {
+            text-align: center;
+        }
+
+        .tm-training-check {
+            width: 88px;
+            height: 88px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            display: none;
+            place-items: center;
+            background: linear-gradient(135deg, #34D399, #10B981);
+            border: 4px solid #065F46;
+            color: #FFFFFF;
+            font-size: 56px;
+            box-shadow: 0 7px 0 #047857, 0 0 26px rgba(16, 185, 129, .42);
+            animation: tmTrainingCheck .45s cubic-bezier(.17, .89, .32, 1.28);
+        }
+
+        .tm-training-check.show {
+            display: grid;
+        }
+
+        .tm-test-correct,
+        .tm-test-wrong {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 48px;
+            color: #FFFFFF !important;
+            border: 3px solid rgba(255, 255, 255, 0.42);
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.38);
+            transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+        }
+
+        .tm-test-correct {
+            background: #047857 !important;
+        }
+
+        .tm-test-wrong {
+            background: #B91C1C !important;
+        }
+
+        .tm-test-correct:hover,
+        .tm-test-wrong:hover {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+        }
+
+        .tm-test-correct:focus-visible,
+        .tm-test-wrong:focus-visible {
+            outline: 4px solid #FFFFFF;
+            outline-offset: 4px;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.38), 0 0 0 7px #38BDF8;
+        }
+
+        .tm-test-correct:active,
+        .tm-test-wrong:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.38);
+        }
+
+        .modal-card.tm-green-info-modal {
+            max-width: 680px;
+            max-height: 90vh;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tm-green-compare {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .tm-green-compare img {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            border-radius: 16px;
+            border: 3px solid #CBD5E1;
+            background: #FFFFFF;
+        }
+
+        .tm-green-answers {
+            display: grid;
+            gap: 8px;
+        }
+
+        .tm-green-answer {
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 2px solid #CBD5E1;
+            background: #FFFFFF;
+            color: #0F172A;
+        }
+
+        .tm-green-answer.robot {
+            border-color: #EF4444;
+            background: #FEF2F2;
+        }
+
+        .tm-green-answer.correct {
+            border-color: #10B981;
+            background: #ECFDF5;
+        }
+
+        .tm-training-examples {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(54px, 1fr));
+            gap: 8px;
+            margin: 10px 0 12px;
+        }
+
+        .tm-training-examples img {
+            width: 100%;
+            height: 74px;
+            object-fit: contain;
+            border: 2px solid #CBD5E1;
+            border-radius: 10px;
+            background: #FFFFFF;
+        }
+
+        .tm-green-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .tm-green-actions .b {
+            width: 100%;
+        }
+
+        .tm-neutral-choice {
+            background: #FFFFFF !important;
+            color: #1E293B !important;
+            border: 3px solid #64748B !important;
+            box-shadow: 0 5px 0 #94A3B8 !important;
+        }
+
+        @media (max-width: 560px) {
+            .tm-green-compare {
+                grid-template-columns: 110px 1fr;
+            }
+
+            .tm-green-compare img {
+                width: 110px;
+                height: 110px;
+            }
+
+            .tm-training-examples {
+                grid-template-columns: repeat(3, minmax(54px, 1fr));
+            }
+        }
+
+        @keyframes tmTrainingCheck {
+            from { transform: scale(.2) rotate(-20deg); opacity: 0; }
+            to { transform: scale(1) rotate(0); opacity: 1; }
+        }
+
+        .tm-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tm-bubble-reset {
+            animation: tmSpeechIn .28s ease-out, tmBreath 3.2s ease-in-out .28s infinite;
+        }
+
+        @keyframes tmSpeechIn {
+            from { opacity: 0; transform: translateY(12px) scale(.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes tmBreath {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-4px) scale(1.015); }
+        }
+
+        @keyframes tmRobotBreath {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.025); }
+        }
+
+        @keyframes tmNeonSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        .post-test {
+            width: 100%;
+        }
+
+        .post-test .g2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        @media (max-width: 760px) {
+            .tm-workspace {
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "instruction"
+                    "robot"
+                    "cards";
+            }
+
+            .tm-robot-column {
+                min-height: 250px;
+            }
+
+            .tm-card-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .tm-card-grid.test-grid,
+            .post-test .g2 {
+                grid-template-columns: 1fr;
+            }
+
+            .tm-steps {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
         .ic {
@@ -1437,7 +2331,82 @@
             min-width: 0;
         }
 
+        @media (max-width: 1100px) {
+            .mobile-steps-toggle {
+                display: inline-flex;
+                margin-left: auto;
+            }
+
+            #mobile-progress {
+                display: block;
+                order: 99;
+            }
+
+            .activity-layout {
+                display: block;
+            }
+
+            .activity-sidebar {
+                display: none;
+                position: fixed;
+                z-index: 10001;
+                left: 12px;
+                top: 12px;
+                bottom: 12px;
+                width: min(300px, calc(100vw - 24px));
+                max-height: none;
+                box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+            }
+
+            .activity-sidebar.mobile-open {
+                display: block;
+            }
+
+            .steps-drawer-backdrop {
+                display: block;
+                position: fixed;
+                z-index: 10000;
+                inset: 0;
+                background: rgba(3, 7, 18, 0.72);
+                backdrop-filter: blur(4px);
+            }
+        }
+
         @media (max-width: 640px) {
+            .modal-card.a11y-modal-card {
+                width: calc(100vw - 24px);
+                max-width: calc(100vw - 24px);
+                height: min(680px, 90vh);
+            }
+
+            .a11y-setting-card {
+                padding: 14px;
+            }
+
+            .a11y-segments,
+            .theme-segments {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-card.gloss-modal-card {
+                width: calc(100vw - 24px);
+                max-width: calc(100vw - 24px);
+                height: min(680px, 90vh);
+            }
+
+            .gloss-item {
+                padding: 12px 13px;
+            }
+
+            .a11y-modal-footer {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .a11y-modal-footer .b {
+                width: 100%;
+            }
+
             header {
                 padding: 8px 12px;
             }
@@ -1462,20 +2431,87 @@
                 max-width: 100%;
             }
 
-            .sg,
-            .stp {
+            .sg {
                 gap: 6px;
                 margin: 6px 0 5px;
             }
 
-            .sg button,
-            .stp button {
+            .sg button {
                 padding: 4px 10px;
                 font-size: 12px;
             }
 
-            .stp .mi {
+            .activity-layout {
+                display: block;
+            }
+
+            .mobile-steps-toggle {
+                display: inline-flex;
+                margin-left: auto;
+            }
+
+            .activity-layout {
+                display: block;
+            }
+
+            .activity-sidebar {
                 display: none;
+                position: fixed;
+                z-index: 10001;
+                left: 12px;
+                top: 12px;
+                bottom: 12px;
+                width: min(250px, calc(100vw - 24px));
+                max-height: none;
+                box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+            }
+
+            .activity-sidebar.mobile-open {
+                display: block;
+            }
+
+            .steps-drawer-backdrop {
+                display: block;
+                position: fixed;
+                z-index: 10000;
+                inset: 0;
+                background: rgba(3, 7, 18, 0.72);
+                backdrop-filter: blur(4px);
+            }
+
+            .substep-compact {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                width: 100%;
+                min-height: 52px;
+                margin-top: 6px;
+            }
+
+            .substep-compact .substep-button {
+                width: 44px;
+                min-height: 44px;
+                justify-content: center;
+                padding: 0;
+            }
+
+            .substep-compact .substep-name,
+            .substep-compact .substep-lock {
+                display: none;
+            }
+
+            .substep-compact .substep-button.active {
+                width: min(190px, calc(100% - 132px));
+                padding: 5px 10px;
+            }
+
+            .substep-compact .substep-button.active .substep-name {
+                display: inline;
+                max-width: 126px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
             }
 
             main {
@@ -1872,6 +2908,344 @@
             font-weight: 900;
             font-size: 16px;
             box-shadow: 0 2px 0 #047857;
+        }
+
+        .modal-card.a11y-modal-card {
+            width: 600px;
+            max-width: 90vw;
+            max-height: 90vh;
+            height: min(760px, 90vh);
+            display: grid;
+            grid-template-rows: auto minmax(0, 1fr) auto;
+        }
+
+        .a11y-modal-card .modal-header,
+        .a11y-modal-card .modal-footer {
+            flex-shrink: 0;
+        }
+
+        .a11y-modal-body {
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-gutter: stable;
+        }
+
+        .a11y-cards {
+            display: grid;
+            gap: 16px;
+        }
+
+        .a11y-setting-card {
+            background: #FFFFFF;
+            border: 3px solid #E2E8F0;
+            border-radius: 18px;
+            box-shadow: 0 6px 0 #CBD5E1;
+            padding: 18px;
+            color: #0F172A;
+        }
+
+        .a11y-setting-card h3 {
+            margin: 0 0 14px;
+            color: #1E293B;
+            font-size: 20px;
+            line-height: 1.2;
+        }
+
+        .a11y-setting-row {
+            min-width: 0;
+            margin: 0 0 14px;
+            padding: 0;
+            border: 0;
+        }
+
+        .a11y-setting-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .a11y-setting-row legend,
+        .a11y-label {
+            display: flex;
+            width: 100%;
+            margin: 0 0 8px;
+            color: #334155;
+            font-size: 14px;
+            font-weight: 900;
+        }
+
+        .a11y-range-row .a11y-label {
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .a11y-range-row .a11y-label b {
+            color: #1D4ED8;
+        }
+
+        #fs-range {
+            width: 100%;
+            height: 44px;
+            accent-color: #2563EB;
+            cursor: pointer;
+        }
+
+        #fs-range:focus-visible {
+            outline: 3px solid #38BDF8;
+            outline-offset: 2px;
+            border-radius: 8px;
+        }
+
+        .a11y-segments {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+            gap: 8px;
+        }
+
+        .theme-segments {
+            grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+        }
+
+        .a11y-option {
+            min-width: 0;
+            min-height: 44px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .a11y-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .a11y-option > span {
+            min-height: 44px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-align: center;
+            padding: 8px;
+            border: 2px solid #CBD5E1;
+            border-radius: 10px;
+            background: #FFFFFF;
+            color: #1E293B;
+            font-size: 13px;
+            font-weight: 900;
+            line-height: 1.25;
+            transition: background .16s, border-color .16s, color .16s, transform .16s;
+        }
+
+        .a11y-option input:checked + span::before {
+            content: "✓ ";
+        }
+
+        .a11y-option input:checked + span {
+            border-color: #2563EB;
+            background: #2563EB;
+            color: #FFFFFF;
+            box-shadow: 0 3px 0 #1D4ED8;
+        }
+
+        .a11y-option input:checked + span::first-letter {
+            color: #FFFFFF;
+        }
+
+        .a11y-option input:focus-visible + span {
+            outline: 3px solid #38BDF8;
+            outline-offset: 3px;
+        }
+
+        .a11y-option:hover > span {
+            border-color: #60A5FA;
+        }
+
+        .theme-option > span {
+            justify-content: flex-start;
+        }
+
+        .theme-swatch {
+            width: 18px;
+            height: 18px;
+            flex: 0 0 18px;
+            border: 2px solid #64748B;
+            border-radius: 50%;
+        }
+
+        .theme-dark { background: #07152B; }
+        .theme-light { background: #F8FAFC; }
+        .theme-cream { background: #FFF7D6; }
+        .theme-hc { background: linear-gradient(135deg, #000000 50%, #FFFF00 50%); }
+
+        .a11y-toggle-row {
+            min-height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 10px 0;
+            border-top: 1px solid #E2E8F0;
+            color: #0F172A;
+            cursor: pointer;
+        }
+
+        .a11y-toggle-row:first-of-type {
+            border-top: 0;
+        }
+
+        .a11y-toggle-text {
+            min-width: 0;
+            display: grid;
+            gap: 3px;
+        }
+
+        .a11y-toggle-text b {
+            font-size: 15px;
+        }
+
+        .a11y-toggle-text small {
+            color: #64748B;
+            font-size: 12px;
+            line-height: 1.35;
+        }
+
+        .a11y-switch {
+            position: relative;
+            width: 50px;
+            height: 30px;
+            flex: 0 0 50px;
+        }
+
+        .a11y-switch input {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .a11y-switch i {
+            display: block;
+            width: 50px;
+            height: 30px;
+            border: 2px solid #94A3B8;
+            border-radius: 999px;
+            background: #CBD5E1;
+            transition: background .18s, border-color .18s;
+            pointer-events: none;
+        }
+
+        .a11y-switch i::after {
+            content: "";
+            display: block;
+            width: 22px;
+            height: 22px;
+            margin: 2px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.35);
+            transition: transform .18s;
+        }
+
+        .a11y-switch input:checked + i {
+            border-color: #10B981;
+            background: #10B981;
+        }
+
+        .a11y-switch input:checked + i::after {
+            transform: translateX(20px);
+        }
+
+        .a11y-switch input:focus-visible + i {
+            outline: 3px solid #38BDF8;
+            outline-offset: 3px;
+        }
+
+        .a11y-modal-footer {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        body.large-cursor,
+        body.large-cursor * {
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath d='M5 3v25l7-7 5 9 5-3-5-9h10z' fill='%23fff' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") 5 3, auto !important;
+        }
+
+        #reading-ruler {
+            display: none;
+            position: fixed;
+            left: 0;
+            right: 0;
+            height: 32px;
+            z-index: 9998;
+            pointer-events: none;
+            background: rgba(250, 204, 21, 0.22);
+            border-top: 2px solid rgba(250, 204, 21, 0.8);
+            border-bottom: 2px solid rgba(250, 204, 21, 0.8);
+        }
+
+        #reading-ruler.active {
+            display: block;
+        }
+
+        .modal-card.gloss-modal-card {
+            width: 600px;
+            max-width: 90vw;
+            max-height: 90vh;
+            height: min(760px, 90vh);
+            display: grid;
+            grid-template-rows: auto minmax(0, 1fr) auto;
+        }
+
+        .gloss-modal-card .modal-header,
+        .gloss-modal-card .modal-footer {
+            flex-shrink: 0;
+        }
+
+        .gloss-modal-body {
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-gutter: stable;
+        }
+
+        .gloss-list {
+            display: grid;
+            gap: 12px;
+            margin: 0;
+        }
+
+        .gloss-item {
+            background: #FFFFFF;
+            border: 3px solid #E2E8F0;
+            border-radius: 16px;
+            box-shadow: 0 5px 0 #CBD5E1;
+            padding: 14px 16px;
+            color: #0F172A;
+        }
+
+        .gloss-item dt {
+            margin: 0 0 5px;
+            color: #1D4ED8;
+            font-size: 17px;
+            font-weight: 900;
+        }
+
+        .gloss-item dd {
+            margin: 0;
+            color: #334155;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .gloss-modal-footer {
+            display: flex;
+            justify-content: flex-end;
         }
 
         .modal-footer {
@@ -2283,30 +3657,13 @@
                 title="Erişilebilirlik Ayarları"><span class="mi" aria-hidden="true">accessibility_new</span> <b>Erişilebilirlik</b></button>
             <button id="gloss-btn" class="chip" onclick="openModal('gloss-modal', this)"
                 title="Zor Kelimeler Sözlüğü"><span class="mi" aria-hidden="true">menu_book</span> <b>Sözlük</b></button>
-            <button id="tt" class="chip" onclick="tts()" aria-pressed="false"><span class="mi" aria-hidden="true">volume_off</span> Sesli
-                Okuma: Kapalı</button>
             <button id="sfx" class="chip" onclick="sfxToggle()" aria-pressed="true"><span class="mi">volume_up</span>
                 Ses Efektleri: Açık</button>
+            <button id="teacher-mode" class="chip" onclick="toggleTeacherMode()" aria-pressed="false" title="Öğretmen Modunu Aç"><span class="mi" aria-hidden="true">co_present</span> <b>Öğretmen Modu</b></button>
             <span id="sb" class="chip"><span class="mi" style="color:var(--or)">star</span> <b id="st">0</b></span>
         </div>
-        <div id="tts-bar" role="region" aria-label="Sesli okuma denetimleri">
-            <button type="button" onclick="ttsPlay()" aria-label="Oynat"><span class="mi" aria-hidden="true">play_arrow</span> Oynat</button>
-            <button type="button" id="tts-pause-btn" onclick="ttsPause()" aria-label="Duraklat veya devam et"><span class="mi" aria-hidden="true">pause</span> Duraklat</button>
-            <button type="button" onclick="ttsStop()" aria-label="Durdur"><span class="mi" aria-hidden="true">stop</span> Durdur</button>
-            <button type="button" onclick="ttsReplay()" aria-label="Tekrar oku"><span class="mi" aria-hidden="true">replay</span> Tekrar</button>
-            <label for="tts-rate" class="sr-only">Okuma hızı</label>
-            <select id="tts-rate" onchange="setTtsRate(this.value)" aria-label="Okuma hızı">
-                <option value="0.75">0.75× Yavaş</option>
-                <option value="0.95" selected>1× Normal</option>
-                <option value="1.25">1.25× Hızlı</option>
-                <option value="1.5">1.5× Çok Hızlı</option>
-            </select>
-            <span id="tts-warn" role="status" aria-live="polite"></span>
-        </div>
-        <div id="sg" class="sg" role="navigation" aria-label="Ders aşamaları"></div>
-        <div class="pr">
-            <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Ders ilerleme durumu"><i id="pb"></i></div><b id="pc">0%</b>
-        </div>
+        <button id="steps-toggle" class="chip mobile-steps-toggle" type="button" onclick="toggleMainStepsMenu()" aria-controls="main-steps-sidebar" aria-expanded="false"><span class="mi" aria-hidden="true">menu</span> <b>Adımlar</b></button>
+        <div id="mobile-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Ders ilerleme durumu"><i></i></div>
     </header>
     <main id="main" tabindex="-1"></main>
     <div>
@@ -2318,9 +3675,93 @@
     </div>
     <script>
         const $ = s => document.querySelector(s);
-        const S = { cover: true, i: 0, stars: 0, seen: new Set([0]), tts: 0, sfx: 1, q: {}, p: {}, done: {}, w: {}, wn: 0, se: [], nm: '', g: {}, o: {}, f: {}, fc: -1, gc: -1 };
+        function announce(message) {
+            const live = $('#live');
+            if (!live) return;
+            live.textContent = '';
+            setTimeout(() => { live.textContent = message; }, 20);
+        }
+        const S = { cover: true, i: 0, stars: 0, seen: new Set([0]), tts: 0, sfx: 1, teacherMode: false, q: {}, p: {}, post: {}, tm: null, done: {}, w: {}, wn: 0, se: [], nm: '', g: {}, o: {}, f: {}, fc: -1, gc: -1 };
+        const P = { fs: 100, font: 'Nunito', lh: 1.45, ls: 0, ws: 0, theme: 'dark', calm: false, ruler: false, cursor: false, simple: false };
+        const GLOSS = [
+            ['Yapay Zekâ', 'Bilgisayarların ve makinelerin verilerden öğrenerek tahmin yapabilme, karar verebilme ve sorun çözebilme teknolojisidir.'],
+            ['Veri', 'Yapay zekânın öğrenmek için kullandığı fotoğraf, metin, ses veya örneklerden oluşan ham bilgi parçasıdır.'],
+            ['Etiketleme', 'Bir veriye doğru adı veya açıklamayı ekleme işlemidir; örneğin bir kedinin fotoğrafına “kedi” yazmaktır.'],
+            ['Örüntü', 'Verilerde tekrar eden benzerlik, şekil veya ilişkiyi ifade eder.'],
+            ['Tahmin', 'Modelin öğrendiği örüntülere bakarak en olası sonucu önermesidir.'],
+            ['Model', 'Verilerden öğrenilen örüntülerin kullanıldığı, tahmin üreten yapay zekâ sistemidir.'],
+            ['Veri Önyargısı', 'Veriler eksik veya tek taraflı olduğunda modelin haksız veya hatalı tahminler yapmasıdır.'],
+            ['Sohbet Botu', 'Metinleri anlayıp ardından gelebilecek kelimeleri olasılıkla tahmin ederek cevap yazan yapay zekâ sistemidir.'],
+            ['Deepfake', 'Bir kişinin yüzünü veya sesini yapay zekâyla sahte ama gerçekçi şekilde taklit eden içeriktir.'],
+            ['Doğrulama', 'Yapay zekânın verdiği bilgiyi ders kitabı, güvenilir kaynak veya yetişkinle karşılaştırarak kontrol etmektir.']
+        ];
+        let focusHeading = false;
+        function saveS() {
+            try {
+                const data = { ...S, seen: [...S.seen] };
+                localStorage.setItem('aiEduVizeState', JSON.stringify(data));
+            } catch (_) { }
+        }
+        function loadP() {
+            try {
+                const data = JSON.parse(localStorage.getItem('aiEduVizeState') || 'null');
+                if (!data) return;
+                Object.assign(S, data, { cover: true, seen: new Set(data.seen || [0]) });
+            } catch (_) { }
+        }
+        function applyP() {
+            document.documentElement.style.setProperty('--fs-scale', P.fs / 100);
+            document.documentElement.style.setProperty('--lh-main', P.lh);
+            document.documentElement.style.setProperty('--ls-main', P.ls + 'em');
+            document.documentElement.style.setProperty('--ws-main', P.ws + 'em');
+            const fonts = { Nunito: 'Nunito, "Segoe UI", system-ui, sans-serif', 'Atkinson Hyperlegible': '"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif', OpenDyslexic: 'OpenDyslexic, "Segoe UI", system-ui, sans-serif' };
+            document.documentElement.style.setProperty('--ff-main', fonts[P.font] || fonts.Nunito);
+            document.body.dataset.theme = P.theme;
+            document.body.classList.toggle('calm-mode', !!P.calm);
+            document.body.classList.toggle('large-cursor', !!P.cursor);
+            document.body.classList.toggle('simple-mode', !!P.simple);
+            const range = $('#fs-val');
+            if (range) range.textContent = '%' + P.fs;
+            document.querySelectorAll('[data-pf]').forEach(input => {
+                const checked = String(input.dataset.pv) === String(P[input.dataset.pf]);
+                if (input.matches('input[type="radio"]')) input.checked = checked;
+                else input.setAttribute('aria-pressed', checked ? 'true' : 'false');
+            });
+            const calm = $('#chk-calm'); if (calm) calm.checked = !!P.calm;
+            const ruler = $('#chk-ruler'); if (ruler) ruler.checked = !!P.ruler;
+            const cursor = $('#chk-cursor'); if (cursor) cursor.checked = !!P.cursor;
+            const simple = $('#chk-simple'); if (simple) simple.checked = !!P.simple;
+            const size = $('#fs-range'); if (size) size.value = P.fs;
+            applyReadingRuler();
+        }
+
+        function setP(key, value) {
+            P[key] = value;
+            try { localStorage.setItem('aiEduPreferences', JSON.stringify(P)); } catch (_) { }
+            applyP();
+        }
+
+        function resetP() {
+            Object.assign(P, { fs: 100, font: 'Nunito', lh: 1.45, ls: 0, ws: 0, theme: 'dark', calm: false, ruler: false, cursor: false, simple: false });
+            try { localStorage.removeItem('aiEduPreferences'); } catch (_) { }
+            applyP();
+        }
+
+        function loadSavedPreferences() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('aiEduPreferences') || 'null');
+                if (saved) Object.assign(P, saved);
+            } catch (_) { }
+            applyP();
+        }
+
+        function applyReadingRuler() {
+            const ruler = $('#reading-ruler');
+            if (!ruler) return;
+            ruler.classList.toggle('active', !!P.ruler);
+        }
         const ic = (n, c = '') => `<span class="mi ${c}" aria-hidden="true">${n}</span>`;
-        const ST = ['1. Giriş', '2. Sunuş', '3. Alıştırma & Geri Bildirim', '4. Değerlendirme'], FS = [0, 4, 11, 15], SN = ['Kavram', 'Süreç', 'İlke', 'Ara Özet'], SF = [4, 6, 8, 10];
+        const ST = ['1. Giriş', '2. Sunuş', '3. Alıştırma', '4. Değerlendirme'], FS = [0, 4, 11, 15], SN = ['Kavram', 'Süreç', 'İlke', 'Ara Özet'], SF = [4, 6, 8, 10];
         const W = (t, b, i = '') => `<div class="w"><div class="ti-wrap"><h2 class="ti">${i ? `<span class="ti-icon">${ic(i)}</span>` : ''}<span>${t}</span></h2></div>${b}</div>`;
         const X = (k, i, t, d, c = '') => `<button class="op x ${c} ${S.o[k] ? '' : ''}" onclick="tg(this,'${k}')"><b>${ic(i)} ${t}${ic('expand_more', 'chev')}</b><span class="d"><span>${d}</span></span></button>`;
         function tg(el, k) { el.classList.toggle('open'); S.o[k] = 1; sound('select'); chk() }
@@ -2332,9 +3773,41 @@
             if (st) st.innerHTML = ic('check_circle', 'okc') + ' İncelendi';
             chk();
         }
-        function openModal(id) { const m = $('#' + id); if (m) m.classList.add('open'); }
-        function closeModal(id) { const m = $('#' + id); if (m) m.classList.remove('open'); }
-        window.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal('info-modal'); });
+        let tmModalPreviousFocus = null;
+        function openModal(id) {
+            const m = $('#' + id);
+            if (!m) return;
+            tmModalPreviousFocus = document.activeElement;
+            m.classList.add('open');
+            if (id === 'gloss-modal') {
+                const glossList = $('#gloss-list-container');
+                if (glossList) glossList.innerHTML = GLOSS.map(([term, meaning]) => `<div class="gloss-item"><dt>${term}</dt><dd>${meaning}</dd></div>`).join('');
+            }
+            document.querySelectorAll('body > header, body > main, body > div:not(.modal-overlay), body > footer').forEach(el => el.setAttribute('inert', ''));
+            const focusTarget = m.querySelector('button, [tabindex="0"]');
+            setTimeout(() => focusTarget?.focus(), 40);
+        }
+        function closeModal(id) {
+            const m = $('#' + id);
+            if (!m) return;
+            m.classList.remove('open');
+            document.querySelectorAll('[inert]').forEach(el => el.removeAttribute('inert'));
+            if ('speechSynthesis' in window) speechSynthesis.cancel();
+            tmModalPreviousFocus?.focus?.();
+        }
+        document.onkeydown = e => {
+            if (e.key !== 'Escape') return;
+            const openModalEl = document.querySelector('.modal-overlay.open');
+            if (openModalEl) closeModal(openModalEl.id);
+            toggleMainStepsMenu(false);
+        };
+
+        window.addEventListener('keydown', e => {
+            if (e.key !== 'Escape') return;
+            const open = document.querySelector('.modal-overlay.open');
+            if (open) closeModal(open.id);
+            toggleMainStepsMenu(false);
+        });
         let audioCtx;
         const soundPatterns = {
             click: [[440, .045, 0]],
@@ -2372,6 +3845,21 @@
             $('#sfx').setAttribute('aria-pressed', S.sfx);
             if (S.sfx) sound('click');
         }
+
+        function toggleTeacherMode() {
+            S.teacherMode = !S.teacherMode;
+            const button = $('#teacher-mode');
+            if (button) {
+                button.setAttribute('aria-pressed', S.teacherMode ? 'true' : 'false');
+                button.setAttribute('title', S.teacherMode ? 'Öğretmen Modunu Kapat' : 'Öğretmen Modunu Aç');
+                button.innerHTML = ic('co_present') + (S.teacherMode ? ' <b>Öğretmen Modu Açık</b>' : ' <b>Öğretmen Modu</b>');
+                button.classList.toggle('active', S.teacherMode);
+            }
+            announce(S.teacherMode ? 'Öğretmen modu açıldı. Tüm adımlara geçiş serbest.' : 'Öğretmen modu kapatıldı. Kilitler normale döndü.');
+            saveS();
+            chk(0);
+            draw();
+        }
         document.addEventListener('click', e => {
             const button = e.target.closest('button');
             if (button && !button.disabled && button.id !== 'sfx') sound(button.dataset.sfx || 'click');
@@ -2389,14 +3877,72 @@
         function vd(id) { S.g[id] = 1; sound('complete'); chk() }
         function txt() { const c = $('#main').cloneNode(true); c.querySelectorAll('.mi').forEach(e => e.remove()); return c.textContent }
         function say(t) { if (!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'tr-TR'; u.rate = .9; speechSynthesis.speak(u) }
-        function tts() { S.tts = !S.tts; $('#tt').innerHTML = ic(S.tts ? 'volume_up' : 'volume_off') + (S.tts ? ' Sesli Okuma: Açık' : ' Sesli Okuma: Kapalı'); $('#tt').setAttribute('aria-pressed', S.tts); if (S.tts) say(txt()); else if ('speechSynthesis' in window) speechSynthesis.cancel() }
+
         function star(n) { S.stars += n; $('#st').textContent = S.stars; const b = $('#sb'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop') }
         function cf() { for (let i = 0; i < 30; i++) { const s = document.createElement('span'); s.className = 'cf mi'; s.textContent = ['star', 'celebration', 'favorite'][i % 3]; s.style.color = ['#2563EB', '#F97316', '#10B981', '#EF4444'][i % 4]; s.style.left = Math.random() * 100 + '%'; s.style.animationDelay = Math.random() * 1.5 + 's'; document.body.appendChild(s); setTimeout(() => s.remove(), 5000) } }
-        const stepper = g => `<div class="stp">${SN.map((n, i) => `<button data-i="${SF[i]}" class="${g == i + 1 ? 'on' : g > i + 1 ? 'dn' : ''}" onclick="go(${SF[i]})">Adım ${i + 1}/4: ${n}</button>`).join(ic('chevron_right'))}</div>`;
+        function substepStatus(index, done, maxStep) {
+            const active = index === S.i;
+            const locked = !S.teacherMode && !active && index > maxStep;
+            const state = locked ? 'kilitli' : done ? 'tamamlandı' : active ? 'aktif' : 'ulaşılabilir';
+            return state;
+        }
+
+        function mainStepsMenu() {
+            const maxStep = typeof mx === 'function' ? mx() : SC.length - 1;
+            const st = SC[S.i][0];
+            const sections = [
+                [0, 'Giriş'],
+                [1, 'Sunuş'],
+                [2, 'Alıştırma'],
+                [3, 'Değerlendirme']
+            ];
+            const presentationItems = SN.map((name, i) => [SF[i], 'presentation', name]);
+            const activityItems = [
+                [11, 'a1', 'Sınıflandırma'],
+                [12, 'a2', 'Şema'],
+                [13, 'a4', 'Kavram Bulmacası'],
+                [14, 'tm', 'Modeli Eğit']
+            ];
+            const sectionList = sections.map(([sectionIndex, label]) => {
+                const active = st === sectionIndex;
+                const done = st > sectionIndex;
+                const locked = !done && !S.teacherMode && !active && FS[sectionIndex] > maxStep;
+                const number = done ? ic('check') : String(sectionIndex + 1);
+                let counter = '';
+                let substeps = '';
+                if (sectionIndex === 1 && active) {
+                    const total = presentationItems.length;
+                    const completed = presentationItems.filter(([index]) => S.i > index).length;
+                    counter = `<span class="main-step-counter" aria-label="${completed} / ${total} tamamlandı">${completed}/${total}</span>`;
+                    substeps = `<ol class="main-substep-list">${presentationItems.map(([index, key, subLabel], i) => {
+                        const subActive = S.i === index;
+                        const subDone = S.i > index;
+                        const subLocked = !subDone && !S.teacherMode && !subActive && index > maxStep;
+                        return `<li class="main-substep-item"><button type="button" class="main-substep-button ${subActive ? 'active' : ''} ${subDone ? 'done' : ''}" data-i="${index}" ${subActive ? 'aria-current="step"' : ''} ${subLocked ? 'disabled' : ''} aria-label="${subLabel}, ${subLocked ? 'kilitli' : subDone ? 'tamamlandı' : subActive ? 'aktif' : 'ulaşılabilir'}" onclick="chooseMainStep(${index})"><span class="main-substep-number" aria-hidden="true">${subDone ? ic('check') : i + 1}</span><span>${subLabel}</span>${subLocked ? '<span class="mi" aria-hidden="true">lock</span>' : ''}</button></li>`;
+                    }).join('')}</ol>`;
+                }
+                if (sectionIndex === 2 && active) {
+                    const total = activityItems.length;
+                    const completed = activityItems.filter(([, key]) => S.done[key]).length;
+                    counter = `<span class="main-step-counter" aria-label="${completed} / ${total} tamamlandı">${completed}/${total}</span>`;
+                    substeps = `<ol class="main-substep-list">${activityItems.map(([index, key, subLabel], i) => {
+                        const subActive = S.i === index;
+                        const subDone = !!S.done[key];
+                        const subLocked = !subDone && !S.teacherMode && !subActive && index > maxStep;
+                        return `<li class="main-substep-item"><button type="button" class="main-substep-button ${subActive ? 'active' : ''} ${subDone ? 'done' : ''}" data-i="${index}" ${subActive ? 'aria-current="step"' : ''} ${subLocked ? 'disabled' : ''} aria-label="${subLabel}, ${subLocked ? 'kilitli' : subDone ? 'tamamlandı' : subActive ? 'aktif' : 'ulaşılabilir'}" onclick="chooseMainStep(${index})"><span class="main-substep-number" aria-hidden="true">${subDone ? ic('check') : i + 1}</span><span>${subLabel}</span>${subLocked ? '<span class="mi" aria-hidden="true">lock</span>' : ''}</button></li>`;
+                    }).join('')}</ol>`;
+                }
+                const hasSubsteps = (sectionIndex === 1 || sectionIndex === 2);
+                return `<li class="main-step-item"><button type="button" class="main-step-button ${active ? 'active' : ''} ${done ? 'done' : ''}" data-i="${FS[sectionIndex]}" ${active ? 'aria-current="step"' : ''} ${hasSubsteps ? `aria-expanded="${active}"` : ''} ${locked ? 'disabled' : ''} aria-label="${label}, ${locked ? 'kilitli' : done ? 'tamamlandı' : active ? 'aktif' : 'ulaşılabilir'}" onclick="chooseMainStep(${FS[sectionIndex]})"><span class="main-step-number" aria-hidden="true">${number}</span><span>${label}</span>${counter}${locked ? '<span class="substep-lock mi" aria-hidden="true">lock</span>' : ''}</button>${active ? substeps : ''}</li>`;
+            }).join('');
+            const progress = Math.round(S.seen.size / SC.length * 100);
+            return `<aside id="main-steps-sidebar" class="activity-sidebar"><div class="side-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}" aria-label="Ders ilerleme durumu"><div class="side-progress-head"><span>Ders İlerlemesi</span><b>${progress}%</b></div><div class="side-progress-track"><i style="width:${progress}%"></i></div></div><nav aria-label="Ders ana adımları"><ol class="main-steps-nav">${sectionList}</ol></nav></aside>`;
+        }
+
         const ok = (t) => `${ic('check_circle', 'okc')} ${t}`, no = (t) => `${ic('cancel', 'nc')} ${t}`;
 
         /* GİRİŞ */
-        const rG1 = () => W('', vid('v1', './1116.mp4', 'Kerem’in Yarım Kalan Hikâyesi', 'Kerem ödevine yapay zekânın söylediğini yazdı ama sınıf arkadaşları güldü… Neler oldu?', 'Bilgisayardan Giriş Videosu Seç (.mp4)'), 'movie');
+        const rG1 = () => W('Kerem’in Yarım Kalan Hikâyesi', vid('v1', './1116.mp4', 'Kerem’in Yarım Kalan Hikâyesi', 'Kerem ödevine yapay zekânın söylediğini yazdı ama sınıf arkadaşları güldü… Neler oldu?', 'Bilgisayardan Giriş Videosu Seç (.mp4)'), 'movie');
         const rG2 = () => W('Merak Sorusu', `<div class="cd to question-box"><div class="q-icon">${ic('lightbulb')}</div><div>Kerem ödevinde “Türkiye’nin başkenti İstanbul’dur” dedi ama sınıf arkadaşları güldü! Kerem “Ama yapay zekâ bana böyle demişti” diyor. <b class="q-highlight">Sence yapay zekâ neden yanlış cevap vermiş olabilir?</b></div></div>
 <div class="g quiz-options">${[['A', 'Yapay zekâ şaka yapmayı çok sever.'], ['B', 'Yapay zekâ her şeyi ezbere bilmez; verilerden tahmin yürütürken yanılabilir.'], ['C', 'Kerem’in tableti bozulmuştur.']].map(([letter, t], i) => `<button class="op big opt-${letter.toLowerCase()} ${S.gc == i ? 'sel' : ''}" onclick="gs(this,${i})"><span class="opt-badge">${letter})</span><span class="opt-text">${t}</span></button>`).join('')}</div>
 <div class="rev ${S.gc >= 0 ? 'open' : ''}" id="gb"><div><div class="fb ok">${ic('thumb_up', 'okc')} Harika bir tahmin! Bakalım gerçek sebep neymiş, şimdi birlikte keşfedelim!</div></div></div>`, 'help');
@@ -2632,7 +4178,7 @@ ${s.ok ? `<p style="margin:12px 0 0;text-align:right"><button class="b o" id="qn
             if (good) g.remove(); else { g.style.transition = 'left .35s ease,top .35s ease,transform .35s ease'; g.style.left = r.left + 'px'; g.style.top = r.top + 'px'; g.style.transform = 'none'; setTimeout(() => g.remove(), 380) }
         }
         function dc() { if (!DR) return; DR.g && DR.g.remove(); DR.el.style.opacity = ''; DR.t && DR.t.classList.remove('hov'); DR = null }
-        const rA2 = () => W('Etkinlik 2: Yapay Zeka Öğrenme Şemasını Tamamla', `<div id="pl">${plR('a2')}</div>`, 'account_tree');
+        const rA2 = () => W('Etkinlik 2: Yapay Zekâ Öğrenme Şemasını Tamamla', `<div id="pl">${plR('a2')}</div>`, 'account_tree');
 
         const WD = [['VERİ', 'Yapay zekânın öğrenmek için kullandığı fotoğraf, metin ve ses gibi ham bilgiler.'], ['TAHMİN', 'Yapay zekânın öğrendiği desenlere bakarak en yüksek ihtimalli cevabı üretmesi.'], ['EĞİTİM', 'Yapay zekâ modelinin yüklenen örnekler arasındaki ilişkileri keşfetme aşaması.'], ['DOĞRULAMA', 'Yapay zekânın verdiği bilgiyi kitap veya güvenilir kaynaklardan kontrol etme ilkesi.'], ['GİZLİLİK', 'Yapay zekâ sohbetlerine adımızı, adresimizi ve okul bilgilerimizi yazmama kuralı.']];
         function wR() {
@@ -2673,6 +4219,416 @@ ${d ? `<p style="margin:12px 0 0;text-align:right"><button class="b o" id="wnext
             spin(inp, w[j], () => { S.hl = 0; if (!inp.isConnected) return; inp.value = w[j]; inp.classList.add('pl'); wi(inp) })
         }
         const rA4 = () => W('Etkinlik 3: Kavram Bulmacası', `<div class="cd" id="act">${wR()}</div>`, 'grid_view');
+
+        const TM_TRAIN = [
+            ['assets/fruits/kirmizi_elma_1.jpg', 'Elma'],
+            ['assets/fruits/sari_muz_1.jpg', 'Muz'],
+            ['assets/fruits/kirmizi_elma_2.jpg', 'Elma'],
+            ['assets/fruits/yesil_muz_1.jpg', 'Muz'],
+            ['assets/fruits/kirmizi_elma_3.jpg', 'Elma'],
+            ['assets/fruits/sari_muz_2.jpg', 'Muz']
+        ];
+        const TM_TEST = [
+            ['assets/fruits/kirmizi_elma_4.jpg', 'Elma', 'Bence bu bir elma!'],
+            ['assets/fruits/sari_muz_3.jpg', 'Muz', 'Bence bu bir muz!'],
+            ['assets/fruits/yesil_muz_3.jpg', 'Muz', 'Bence bu bir muz!'],
+            ['assets/fruits/yesil_elma_1.jpg', 'Elma', 'Bence bu bir muz!']
+        ];
+        const TM_UPDATE = [
+            ['assets/fruits/yesil_elma_2.jpg', 'Elma'],
+            ['assets/fruits/yesil_elma_3.jpg', 'Elma'],
+            ['assets/fruits/yesil_elma_4.jpg', 'Elma']
+        ];
+        const TM_RETEST = [
+            ['assets/fruits/yesil_elma_5.jpg', 'Elma', 'Artık yeşil elmayı da tanıyorum!'],
+            ['assets/fruits/yesil_muz_4.jpg', 'Muz', 'Bence bu bir muz!'],
+            ['assets/fruits/kirmizi_elma_5.jpg', 'Elma', 'Bence bu bir elma!'],
+            ['assets/fruits/sari_muz_4.jpg', 'Muz', 'Bence bu bir muz!']
+        ];
+
+        function tmState() {
+            if (!S.tm) S.tm = {
+                stage: 1,
+                trained: [],
+                testIndex: 0,
+                testGiven: false,
+                updated: [],
+                retried: false,
+                greenApproved: false,
+                retestIndex: 0,
+                retestGiven: false,
+                selected: null,
+                training: false,
+                bubble: 'Merhaba! Henüz meyve tanımıyorum.'
+            };
+            return S.tm;
+        }
+
+        function tmPaint() {
+            $('#tm-wrap').innerHTML = rTMContent();
+            tmTypeBubble(tmState().bubble);
+            saveS();
+        }
+
+        function prefersRM() {
+            return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        }
+
+        let tmTypeTimer = null;
+        function tmTypeBubble(text) {
+            const box = $('#tm-bubble-text');
+            if (!box) return;
+            if (tmTypeTimer) clearTimeout(tmTypeTimer);
+            box.textContent = '';
+            box.closest('.tm-speech')?.classList.remove('tm-bubble-reset');
+            void box.offsetWidth;
+            box.closest('.tm-speech')?.classList.add('tm-bubble-reset');
+            let i = 0;
+            tmTypeTimer = setInterval(() => {
+                box.textContent += text[i] || '';
+                i++;
+                if (i >= text.length) clearInterval(tmTypeTimer);
+            }, prefersRM() ? 0 : 22);
+        }
+
+        function tmCardGrid(cards, stage) {
+            const tm = tmState();
+            const testGrid = stage === 2 || stage === 4;
+            const visible = stage === 2 ? [cards[tm.testIndex]] : stage === 4 ? [cards[tm.retestIndex]] : cards;
+            return `<div class="tm-card-grid ${testGrid ? 'test-grid' : ''}">${visible.map((card, localIndex) => {
+                const realIndex = stage === 2 ? tm.testIndex : stage === 4 ? tm.retestIndex : cards.indexOf(card);
+                const used = (stage === 1 && tm.trained.includes(realIndex)) || (stage === 3 && tm.updated.includes(realIndex));
+                const selected = tm.selected === realIndex;
+                return `<button type="button" draggable="${used ? 'false' : 'true'}" class="tm-card ${used ? 'used' : ''} ${selected ? 'selected' : ''}" ${used ? 'disabled' : ''} data-tm-index="${realIndex}" onpointerdown="tmCardPointerDown(event,${realIndex})" ondragstart="tmHTMLDragStart(event,${realIndex})" ondragend="tmHTMLDragEnd(event)" onclick="if(event.detail===0)tmSelect(${realIndex})"><img src="${card[0]}" alt="${stage === 2 || stage === 4 ? 'Test kartı' : card[1]}" draggable="false">${stage === 2 || stage === 4 ? '' : `<b>${card[1]}</b>`}</button>`;
+            }).join('')}</div>`;
+        }
+
+        let tmDrag = null;
+
+        function tmSelect(index) {
+            const tm = tmState();
+            tm.selected = tm.selected === index ? null : index;
+            tmPaint();
+        }
+
+        function tmCardPointerDown(event, index) {
+            if (event.button > 0) return;
+            const card = event.currentTarget;
+            if (card.disabled) return;
+            const rect = card.getBoundingClientRect();
+            tmDrag = {
+                index,
+                card,
+                startX: event.clientX,
+                startY: event.clientY,
+                dx: event.clientX - rect.left,
+                dy: event.clientY - rect.top,
+                moved: false,
+                ghost: null
+            };
+            try { card.setPointerCapture(event.pointerId); } catch (_) { }
+            card.onpointermove = tmCardPointerMove;
+            card.onpointerup = tmCardPointerUp;
+            card.onpointercancel = tmCardPointerCancel;
+        }
+
+        function tmCardPointerMove(event) {
+            if (!tmDrag) return;
+            if (!tmDrag.moved) {
+                if (Math.hypot(event.clientX - tmDrag.startX, event.clientY - tmDrag.startY) < 6) return;
+                tmDrag.moved = true;
+                tmDrag.ghost = tmDrag.card.cloneNode(true);
+                tmDrag.ghost.removeAttribute('onpointerdown');
+                tmDrag.ghost.removeAttribute('onclick');
+                tmDrag.ghost.style.cssText = `position:fixed;z-index:50;pointer-events:none;width:${tmDrag.card.offsetWidth}px;margin:0;transform:rotate(-3deg) scale(1.04);opacity:.95;`;
+                document.body.appendChild(tmDrag.ghost);
+                tmDrag.card.style.opacity = '.35';
+            }
+            tmDrag.ghost.style.left = (event.clientX - tmDrag.dx) + 'px';
+            tmDrag.ghost.style.top = (event.clientY - tmDrag.dy) + 'px';
+            const hit = document.elementFromPoint(event.clientX, event.clientY);
+            document.querySelectorAll('.tm-robot').forEach(robot => robot.classList.toggle('tm-drag-over', !!(hit && hit.closest('.tm-robot'))));
+        }
+
+        function tmCardPointerUp(event) {
+            if (!tmDrag) return;
+            const { index, card, ghost, moved } = tmDrag;
+            tmDrag = null;
+            card.onpointermove = card.onpointerup = card.onpointercancel = null;
+            card.style.opacity = '';
+            document.querySelectorAll('.tm-robot').forEach(robot => robot.classList.remove('tm-drag-over'));
+            try { card.releasePointerCapture(event.pointerId); } catch (_) { }
+            if (!moved) {
+                tmSelect(index);
+                return;
+            }
+            const hit = document.elementFromPoint(event.clientX, event.clientY);
+            const robot = document.querySelector('.tm-robot');
+            const robotRect = robot?.getBoundingClientRect();
+            const overRobot = !!(hit && hit.closest('.tm-robot')) || !!(robotRect && event.clientX >= robotRect.left && event.clientX <= robotRect.right && event.clientY >= robotRect.top && event.clientY <= robotRect.bottom);
+            if (overRobot) {
+                const tm = tmState();
+                tm.selected = index;
+                ghost?.remove();
+                tmGive();
+            } else {
+                ghost?.remove();
+            }
+        }
+
+        function tmHTMLDragStart(event, index) {
+            event.dataTransfer?.setData('text/plain', String(index));
+            event.dataTransfer?.setDragImage(event.currentTarget, event.currentTarget.offsetWidth / 2, event.currentTarget.offsetHeight / 2);
+            const tm = tmState();
+            tm.selected = index;
+        }
+
+        function tmHTMLDragEnd() {
+            document.querySelectorAll('.tm-robot').forEach(robot => robot.classList.remove('tm-drag-over'));
+        }
+
+        function tmHTMLDrop(event) {
+            event.preventEvent?.();
+            event.preventDefault();
+            const tm = tmState();
+            const raw = event.dataTransfer?.getData('text/plain');
+            tm.selected = raw !== '' && raw != null ? Number(raw) : tm.selected;
+            document.querySelectorAll('.tm-robot').forEach(robot => robot.classList.remove('tm-drag-over'));
+            tmGive();
+        }
+
+        function tmHTMLDragOver(event) {
+            event.preventDefault();
+            if (event.dataTransfer) event.dataTransfer.dropEffect = 'move';
+            event.currentTarget.classList.add('tm-drag-over');
+        }
+
+        function tmHTMLDragLeave(event) {
+            event.currentTarget.classList.remove('tm-drag-over');
+        }
+
+        function tmCardPointerCancel() {
+            if (!tmDrag) return;
+            tmDrag.ghost?.remove();
+            tmDrag.card.style.opacity = '';
+            tmDrag.card.onpointermove = tmDrag.card.onpointerup = tmDrag.card.onpointercancel = null;
+            document.querySelectorAll('.tm-robot').forEach(robot => robot.classList.remove('tm-drag-over'));
+            tmDrag = null;
+        }
+
+        function tmGive() {
+            const tm = tmState();
+            if (tm.selected == null) return;
+            if (tm.stage === 1) {
+                if (!tm.trained.includes(tm.selected)) tm.trained.push(tm.selected);
+                tm.bubble = tm.selected < 3 ? 'Bunu elma olarak öğrendim!' : 'Bunu muz olarak öğrendim!';
+                if (tm.trained.length === TM_TRAIN.length) {
+                    tm.selected = null;
+                    tmPaint();
+                    tmRunTraining();
+                    return;
+                }
+            } else if (tm.stage === 2) {
+                tm.testGiven = true;
+                tm.bubble = TM_TEST[tm.testIndex][2];
+            } else if (tm.stage === 3) {
+                if (!tm.updated.includes(tm.selected)) tm.updated.push(tm.selected);
+                tm.bubble = 'Yeni yeşil elma örneğini gördüm.';
+            } else if (tm.stage === 4) {
+                tm.retestGiven = true;
+                tm.bubble = TM_RETEST[tm.retestIndex][2];
+            }
+            tm.selected = null;
+            tmPaint();
+        }
+
+        function tmJudge(correct) {
+            const tm = tmState();
+            if (tm.stage === 2) {
+                if (tm.testIndex === 3) {
+                    if (correct) {
+                        tm.bubble = 'Karta bir daha bak. Bu muz mu?';
+                        tmPaint();
+                        return;
+                    }
+                    tmOpenGreenInfo();
+                    return;
+                }
+
+                const expected = TM_TEST[tm.testIndex][1];
+                const answer = correct ? expected : (expected === 'Elma' ? 'Muz' : 'Elma');
+                if (answer !== expected) {
+                    tm.bubble = 'Bu karta yeniden bak. Şekil ve renk birlikte önemli.';
+                    tmPaint();
+                    return;
+                }
+                if (tm.testIndex < TM_TEST.length - 1) {
+                    tm.testIndex++;
+                    tm.testGiven = false;
+                    tm.bubble = 'Sonraki kartı inceleyelim.';
+                }
+            } else if (tm.stage === 4) {
+                const expected = TM_RETEST[tm.retestIndex][1];
+                const answer = correct ? expected : (expected === 'Elma' ? 'Muz' : 'Elma');
+                if (answer !== expected) {
+                    tm.bubble = 'Bir kez daha bak. Hangi meyve bu?';
+                    tmPaint();
+                    return;
+                }
+                if (tm.retestIndex < TM_RETEST.length - 1) {
+                    tm.retestIndex++;
+                    tm.retestGiven = false;
+                    tm.bubble = 'Güncel modeli sonraki kartla test edelim.';
+                } else {
+                    tm.stage = 5;
+                    tm.bubble = 'Harika! Model güncellendi ve tekrar test edildi.';
+                    S.done.tm = 1;
+                    sound('complete');
+                }
+            }
+            tmPaint();
+            chk();
+        }
+
+        function tmOpenGreenInfo() {
+            tmGreenDeclined(false);
+            openModal('tm-green-info-modal');
+            const modalText = 'Harika, hatayı yakaladın! Robot dedi: Muz. Doğrusu: Elma. Robot yeşil renkte yalnızca muz gördü. Hiç yeşil elma görmediği için onu muz sandı. Modeli güncellemeli miyiz?';
+            if (typeof S !== 'undefined' && S.tts && 'speechSynthesis' in window) {
+                speechSynthesis.cancel();
+                speechSynthesis.speak(new SpeechSynthesisUtterance(modalText));
+            }
+            setTimeout(() => $('#tm-green-modal-yes')?.focus(), 80);
+        }
+
+        function tmAcceptGreenUpdate() {
+            const tm = tmState();
+            tm.greenApproved = true;
+            closeModal('tm-green-info-modal');
+            tmStartUpdate();
+        }
+
+        function tmDeclineGreenUpdate() {
+            tmGreenDeclined(true);
+        }
+
+        function tmGreenDeclined(showWarning) {
+            const choice = $('#tm-green-choice');
+            const warning = $('#tm-green-decline-warning');
+            if (!choice || !warning) return;
+            choice.hidden = showWarning;
+            warning.hidden = !showWarning;
+            if (showWarning) {
+                $('#tm-green-rethink')?.focus();
+            }
+        }
+
+        function tmRethinkGreenUpdate() {
+            tmGreenDeclined(false);
+            setTimeout(() => $('#tm-green-modal-yes')?.focus(), 20);
+        }
+
+        function tmRunTraining() {
+            const tm = tmState();
+            tm.training = true;
+            tm.bubble = 'Veriler derleniyor, örüntüler öğreniliyor...';
+            tmPaint();
+            openModal('tm-training-modal');
+            const title = $('#tm-training-title');
+            const progress = $('#tm-training-progress i');
+            const check = $('#tm-training-check');
+            if (title) title.textContent = 'Veriler derleniyor...';
+            if (progress) requestAnimationFrame(() => progress.style.width = '100%');
+            setTimeout(() => { if (title) title.textContent = 'Model eğitiliyor...'; }, 900);
+            setTimeout(() => {
+                if (title) title.textContent = 'Model eğitildi!';
+                if (progress) progress.style.width = '100%';
+                check?.classList.add('show');
+                sound('complete');
+            }, prefersRM() ? 150 : 2100);
+            setTimeout(() => {
+                closeModal('tm-training-modal');
+                tm.training = false;
+                tm.stage = 2;
+                tm.testIndex = 0;
+                tm.testGiven = false;
+                tm.bubble = 'Hazırım! Şimdi beni test edin.';
+                tmPaint();
+                chk();
+            }, prefersRM() ? 350 : 3000);
+        }
+
+        function tmStartUpdate() {
+            const tm = tmState();
+            if (!tm.greenApproved) return;
+            tm.updated = [];
+            tm.stage = 3;
+            tm.bubble = 'Yeni yeşil elma örneklerini bana verin.';
+            tmPaint();
+        }
+
+        function tmFinishUpdate() {
+            const tm = tmState();
+            tm.stage = 4;
+            tm.retestIndex = 0;
+            tm.retestGiven = false;
+            tm.bubble = 'Güncellendim! Şimdi yeniden test edelim.';
+            tmPaint();
+        }
+
+        function tmReset() {
+            closeModal('tm-green-info-modal');
+            closeModal('tm-training-modal');
+            S.tm = null;
+            tmPaint();
+            S.done.tm = 0;
+            saveS();
+            chk();
+        }
+
+        function rTMContent() {
+            const tm = tmState();
+            const names = ['1. Eğit', '2. Test Et', '3. Güncelle', '4. Tekrar Test Et'];
+            const steps = `<div class="tm-steps">${names.map((name, i) => {
+                const step = i + 1;
+                const state = tm.stage > step ? 'done' : tm.stage === step ? 'active' : '';
+                return `<span class="tm-step ${state}">${tm.stage > step ? ic('check_circle') : ''} ${name}</span>`;
+            }).join('')}</div>`;
+            const instruction = tm.stage === 1 ? 'Yönerge: Kartları sırayla seçip robota vererek modeli eğit.' : tm.stage === 2 ? (tm.testIndex === 3 ? 'Yönerge: Robot doğru bildi mi?' : 'Yönerge: Robot tahminini inceleyip doğru veya yanlış olarak değerlendir.') : tm.stage === 3 ? 'Robota yeşil elma örnekleri ver ki muzla karıştırmasın.' : tm.stage === 4 ? 'Yönerge: Güncel robotu tekrar test et.' : 'Yönerge: Model eğitildi, test edildi ve güncellendi.';
+            const cards = tm.stage === 1 ? tmCardGrid(TM_TRAIN, 1) : tm.stage === 2 ? tmCardGrid(TM_TEST, 2) : tm.stage === 3 ? tmCardGrid(TM_UPDATE, 3) : tm.stage === 4 ? tmCardGrid(TM_RETEST, 4) : `<div class="tm-card-grid"><div class="cd tg"><b>Model hazır</b><p>Veri değişince modelin tahminleri de değişebilir.</p></div></div>`;
+            let action = '';
+            if (tm.stage === 1) action = '';
+            if (tm.stage === 2) {
+                action = tm.testGiven
+                    ? `<button type="button" class="b tm-test-correct" onclick="tmJudge(true)">${ic('check_circle')} <span>Doğru</span></button><button type="button" class="b tm-test-wrong" onclick="tmJudge(false)">${ic('cancel')} <span>Yanlış</span></button>`
+                    : '';
+                if (tm.testIndex !== 3) action += '';
+            }
+            if (tm.stage === 3) action = `<button type="button" class="b o" onclick="tmFinishUpdate()" ${tm.updated.length === TM_UPDATE.length ? '' : 'disabled'}>${ic('fact_check')} Tekrar Test Et</button>`;
+            if (tm.stage === 4) action = tm.retestGiven
+                ? `<button type="button" class="b tm-test-correct" onclick="tmJudge(true)">${ic('check_circle')} <span>Doğru</span></button><button type="button" class="b tm-test-wrong" onclick="tmJudge(false)">${ic('cancel')} <span>Yanlış</span></button>`
+                : '';
+            if (tm.stage === 5) action = `<button type="button" class="b o" onclick="tmReset()">${ic('replay')} Baştan Oyna</button>`;
+            const robotImage = `<img class="tm-robot-image" src="assets/robot-nefes-alan.gif" alt="Meyve tanıyan robot" onerror="this.src='assets/robot-duran-seffaf.png';this.onerror=null">`;
+            return `<div class="tm-workspace">
+                ${steps}
+                <div class="tm-instruction cd tb"><b>${instruction}</b></div>
+                <div class="tm-robot-column">
+                    <div class="tm-speech"><span id="tm-bubble-text" aria-live="polite"></span></div>
+                    <button type="button" class="tm-robot ${tm.trained.length ? 'ready' : ''}" onclick="tmGive()" ondragover="tmHTMLDragOver(event)" ondragleave="tmHTMLDragLeave(event)" ondrop="tmHTMLDrop(event)" aria-label="Seçili kartı robota ver">
+                        ${robotImage}<span class="tm-robot-fallback" style="display:none">${ic('smart_toy')}</span>
+                    </button>
+                </div>
+                ${cards}
+                <div class="tm-actions">${action}</div>
+            </div>`;
+        }
+
+        const rTM = () => {
+            setTimeout(() => tmTypeBubble(tmState().bubble), 0);
+            return W('Etkinlik 4: Kendi Modelini Eğit!', `<div id="tm-wrap">${rTMContent()}</div>`, 'science');
+        };
+
         const rE1 = () => W('Başarım Özet Kartı', `<div class="cd tg" style="text-align:center"><div class="ic" style="margin:auto;width:84px;height:84px;font-size:46px">${ic('emoji_events')}</div><p class="big">Tamamlanan görev: 3/3 · Kazanılan yıldız: ${ic('star', 'nc')} ${S.stars}</p><p class="lead">${ok('Sınıflandırma')} &nbsp; ${ok('Şema')} &nbsp; ${ok('Bulmaca')}<br>Harikasın! Çalışkanlığın seni çok ileri götürecek.</p></div>`, 'workspace_premium');
         // const rE2 = () => W('Öğretmeninin Mesajını İzle', vid('v2', './assets/ogretmen_nasihat.mp4', 'Öğretmeninin Mesajı', 'Öğretmeninin sana özel nasihat videosu burada oynayacak.', 'Bilgisayardan Nasihat Videosu Seç (.mp4)'), 'videocam');
 
@@ -2688,7 +4644,7 @@ ${d ? `<p style="margin:12px 0 0;text-align:right"><button class="b o" id="wnext
         function rPost() {
             const done = Object.keys(S.post).length === POST_Q.length;
             const correct = POST_Q.filter((q, i) => S.post[i] === q[2]).length;
-            return W('Son Test: 6 Senaryo', `<div class="col">${POST_Q.map(([q, opts, ans, backIdx, backLbl], qi) => {
+            return W('Son Test: 6 Senaryo', `<div class="post-test col">${POST_Q.map(([q, opts, ans, backIdx, backLbl], qi) => {
                 const picked = S.post[qi];
                 const isWrong = picked != null && picked !== ans;
                 const isRight = picked === ans;
@@ -2718,28 +4674,65 @@ ${weak.length ? `<div class="no-print"><p><b>Şu konuları tekrar edebilirsin:</
         }
 
         /* YÖNLENDİRME */
-        const SC = [[0, 0, rG1], [0, 0, rG2], [0, 0, rG3], [0, 0, rG4], [1, 1, rK1], [1, 1, rK1b], [1, 2, rK2], [1, 2, rK2b], [1, 3, rK3], [1, 3, rK3b], [1, 4, rK4], [2, 0, rA1], [2, 0, rA2], /* [2, 0, rA3], (Etkinlik 3 devre dışı) */ [2, 0, rA4], [2, 0, rE1], [3, 0, rD1], [3, 0, rD2], [3, 0, rCert]];
+        const SC = [[0, 0, rG1], [0, 0, rG2], [0, 0, rG3], [0, 0, rG4], [1, 1, rK1], [1, 1, rK1b], [1, 2, rK2], [1, 2, rK2b], [1, 3, rK3], [1, 3, rK3b], [1, 4, rK4], [2, 0, rA1], [2, 0, rA2], [2, 0, rA4], [2, 0, rTM], [2, 0, rE1], [3, 0, rD1], [3, 0, rPost], [3, 0, rD2], [3, 0, rCert]];
         const all = (o, ks) => ks.every(k => o[k]);
-        const GT = { 0: () => S.g.v1, 1: () => S.g.gs, 5: () => all(S.o, ['e0', 'e1', 'e2', 'e3', 'e4', 'e5']), 6: () => all(S.f, [0, 1, 2]), 8: () => all(S.o, ['s0', 's1', 's2']), 11: () => S.done.a1, 12: () => S.done.a2, /* 13: a3 devre dışı */ 13: () => S.done.a4, 15: () => S.done.d1, 16: () => S.g.cert };
-        function mx() { for (let i = 0; i < SC.length; i++)if (GT[i] && !GT[i]()) return i; return SC.length - 1 }
+        const GT = { 0: () => S.g.v1, 1: () => S.g.gs, 5: () => all(S.o, ['e0', 'e1', 'e2', 'e3', 'e4', 'e5']), 6: () => all(S.f, [0, 1, 2]), 8: () => all(S.o, ['s0', 's1', 's2']), 11: () => S.done.a1, 12: () => S.done.a2, 13: () => S.done.a4, 14: () => S.done.tm, 16: () => S.done.d1, 17: () => S.done.post, 18: () => S.g.cert };
+        function mx() { if (S.teacherMode) return SC.length - 1; for (let i = 0; i < SC.length; i++)if (GT[i] && !GT[i]()) return i; return SC.length - 1 }
         function chk(p = 1) {
-            const m = mx(), nx = $('#nx'), was = nx.disabled, can = canAdvance(), last = S.i == SC.length - 1; nx.disabled = !can; $('#pv').disabled = S.i == 0;
+            const m = mx(), nx = $('#nx'), was = nx.disabled, can = S.teacherMode ? S.i < SC.length - 1 : canAdvance(), last = S.i == SC.length - 1; nx.disabled = last ? true : !can; $('#pv').disabled = S.i == 0;
             if (p && can && was) { nx.classList.add('rdy'); setTimeout(() => nx.classList.remove('rdy'), 1300) }
-            $('#ct').innerHTML = can || last ? (S.i + 1) + ' / ' + SC.length : ic('lock') + ' Devam etmek için bu adımı tamamla';
-            document.querySelectorAll('[data-i]').forEach(b => b.disabled = +b.dataset.i > m); $('#st').textContent = S.stars
+            $('#ct').innerHTML = can || last ? 'Adım ' + (S.i + 1) + ' / ' + SC.length : ic('lock') + ' Devam etmek için bu adımı tamamla';
+            document.querySelectorAll('[data-i]').forEach(b => b.disabled = S.teacherMode ? false : (+b.dataset.i > m && +b.dataset.i !== S.i)); $('#st').textContent = S.stars
         }
         function canAdvance() {
             const requirement = GT[S.i];
             return S.i < SC.length - 1 && (!requirement || requirement());
         }
+        function chooseMainStep(i) {
+            go(i, true);
+            if (window.innerWidth <= 1100) toggleMainStepsMenu(false);
+        }
+
         function go(i, allowStageChange = false) {
-            const maxStep = allowStageChange ? SC.length - 1 : Math.max(mx(), canAdvance() ? S.i + 1 : S.i);
+            const maxStep = S.teacherMode || allowStageChange ? SC.length - 1 : Math.max(mx(), canAdvance() ? S.i + 1 : S.i);
             if (i !== S.i) sound(allowStageChange ? 'nav' : 'click');
             S.i = Math.max(0, Math.min(i, maxStep));
             S.seen.add(S.i);
             draw();
         }
         function startLesson() { S.cover = false; sound('start'); draw() }
+
+        function toggleMainStepsMenu(force) {
+            if (window.innerWidth > 1100) return;
+            const sidebar = $('#main-steps-sidebar');
+            const trigger = $('#steps-toggle');
+            if (!sidebar) return;
+            const open = typeof force === 'boolean' ? force : !sidebar.classList.contains('mobile-open');
+            sidebar.classList.toggle('mobile-open', open);
+            trigger?.setAttribute('aria-expanded', open ? 'true' : 'false');
+            let backdrop = $('.steps-drawer-backdrop');
+            if (open) {
+                if (!backdrop) {
+                    backdrop = document.createElement('button');
+                    backdrop.type = 'button';
+                    backdrop.className = 'steps-drawer-backdrop';
+                    backdrop.setAttribute('aria-label', 'Adım menüsünü kapat');
+                    backdrop.onclick = () => toggleMainStepsMenu(false);
+                    document.body.appendChild(backdrop);
+                }
+                backdrop.style.display = 'block';
+                setTimeout(() => sidebar.querySelector('.main-step-button.active')?.focus(), 40);
+            } else if (backdrop) {
+                backdrop.style.display = 'none';
+            }
+        }
+
+        document.addEventListener('click', e => {
+            if (window.innerWidth <= 1100 && !e.target.closest('#main-steps-sidebar') && !e.target.closest('#steps-toggle')) {
+                const sidebar = $('#main-steps-sidebar');
+                if (sidebar?.classList.contains('mobile-open')) toggleMainStepsMenu(false);
+            }
+        });
         const cover = () => `<div class="cover"><div class="cover-card">
             <div class="cover-icon">${ic('smart_toy')}</div>
             <h2>Yapay Zekâ Temel Kavramları</h2>
@@ -2753,15 +4746,34 @@ ${weak.length ? `<div class="no-print"><p><b>Şu konuları tekrar edebilirsin:</
                 return;
             }
             const [st, g, f] = SC[S.i];
-            $('#sg').innerHTML = ST.map((t, k) => `<button class="${k == st ? 'on' : ''}" onclick="go(${FS[k]}, true)">${t}</button>`).join('');
-            const p = Math.round(S.seen.size / SC.length * 100); $('#pb').style.width = p + '%'; $('#pc').textContent = p + '%';
-            $('#main').innerHTML = (g ? stepper(g) : '') + (g ? `<div style="margin:auto 0;width:100%">${f()}</div>` : f()); $('#main').scrollTop = 0;
+            const p = Math.round(S.seen.size / SC.length * 100);
+            const mobileProgress = $('#mobile-progress');
+            if (mobileProgress) {
+                mobileProgress.setAttribute('aria-valuenow', p);
+                const bar = mobileProgress.querySelector('i');
+                if (bar) bar.style.width = p + '%';
+            }
+            const activityItems = [
+                [11, 'a1', 'Sınıflandırma'],
+                [12, 'a2', 'Şema'],
+                [13, 'a4', 'Kavram Bulmacası'],
+                [14, 'tm', 'Modeli Eğit']
+            ];
+            const content = g ? `<div style="margin:auto 0;width:100%">${f()}</div>` : f();
+            $('#main').innerHTML = `<div class="activity-layout">${mainStepsMenu()}<div class="activity-main">${content}</div></div>`;
+            $('#main').scrollTop = 0;
             chk(0); if (f == rE1 || f == rCert) cf();
             if (focusHeading) { const h = $('#main h2.ti'); if (h) h.focus(); }
-            if (S.tts && !P.calm) say(txt());
+
         }
         loadP();
+        loadSavedPreferences();
         applyP();
+
+        document.addEventListener('mousemove', e => {
+            const ruler = $('#reading-ruler');
+            if (ruler?.classList.contains('active')) ruler.style.top = Math.max(0, e.clientY - 16) + 'px';
+        });
         const _glEl = document.getElementById('gloss-list-container');
         if (_glEl) _glEl.innerHTML = GLOSS.map(([t, d]) => `<div class="gloss-item"><dt>${t}</dt><dd>${d}</dd></div>`).join('');
         draw();
@@ -2769,8 +4781,62 @@ ${weak.length ? `<div class="no-print"><p><b>Şu konuları tekrar edebilirsin:</
     <!-- OKUMA CETVELİ -->
     <div id="reading-ruler" aria-hidden="true"></div>
     <!-- ERİŞİLEBİLİRLİK PANELİ -->
-    <div id="a11y-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="a11y-title" onclick="if(event.target===this)closeModal('a11y-modal')">
-        <div class="modal-card wide">
+    <div id="tm-green-info-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tm-green-modal-title" onclick="if(event.target===this)closeModal('tm-green-info-modal')">
+        <div class="modal-card tm-green-info-modal">
+            <div class="modal-header">
+                <div class="modal-title" id="tm-green-modal-title">
+                    <span class="mi" aria-hidden="true">stars</span> Harika, hatayı yakaladın!
+                </div>
+                <button type="button" class="modal-close" onclick="closeModal('tm-green-info-modal')" aria-label="Pencereyi kapat"><span class="mi" aria-hidden="true">close</span></button>
+            </div>
+            <div class="modal-body">
+                <div class="tm-green-compare">
+                    <img src="assets/fruits/yesil_elma_1.jpg" alt="Yeşil elma">
+                    <div class="tm-green-answers">
+                        <div class="tm-green-answer robot"><b>Robot dedi:</b> Muz</div>
+                        <div class="tm-green-answer correct"><b>Doğrusu:</b> Elma</div>
+                    </div>
+                </div>
+                <h3 style="margin:16px 0 8px">Neden yanıldı?</h3>
+                <div class="tm-training-examples" aria-label="Eğitimde kullanılan meyve örnekleri">
+                    <img src="assets/fruits/kirmizi_elma_1.jpg" alt="Kırmızı elma örneği">
+                    <img src="assets/fruits/kirmizi_elma_2.jpg" alt="Kırmızı elma örneği">
+                    <img src="assets/fruits/kirmizi_elma_3.jpg" alt="Kırmızı elma örneği">
+                    <img src="assets/fruits/sari_muz_1.jpg" alt="Sarı muz örneği">
+                    <img src="assets/fruits/sari_muz_2.jpg" alt="Sarı muz örneği">
+                    <img src="assets/fruits/yesil_muz_1.jpg" alt="Yeşil muz örneği">
+                </div>
+                <p class="lead">Robot yeşil renkte yalnızca muz gördü. Hiç yeşil elma görmediği için onu muz sandı.</p>
+                <div id="tm-green-choice">
+                    <h3 style="margin:8px 0">Modeli güncellemeli miyiz?</h3>
+                    <div class="tm-green-actions">
+                        <button id="tm-green-modal-yes" type="button" class="b o" onclick="tmAcceptGreenUpdate()">Evet, yeşil elmaları öğretelim <span class="mi" aria-hidden="true">arrow_forward</span></button>
+                        <button type="button" class="b tm-neutral-choice" onclick="tmDeclineGreenUpdate()">Hayır, böyle kalsın</button>
+                    </div>
+                </div>
+                <div id="tm-green-decline-warning" hidden>
+                    <p class="lead" style="margin:8px 0 14px"><b>Güncellemezsek robot yeşil elmaları hep muz sanabilir.</b></p>
+                    <button id="tm-green-rethink" type="button" class="b o" onclick="tmRethinkGreenUpdate()">Tekrar düşüneyim</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tm-training-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tm-training-title">
+        <div class="modal-card tm-training-modal">
+            <div class="modal-header">
+                <div class="modal-title" id="tm-training-title">Veriler derleniyor...</div>
+            </div>
+            <div class="modal-body">
+                <div id="tm-training-check" class="tm-training-check">${ic('check')}</div>
+                <p class="lead" style="margin:10px 0 18px">Kartlardan gelen örüntüler robot modeline hazırlanıyor.</p>
+                <div id="tm-training-progress" class="tm-training-progress" aria-label="Model eğitimi ilerleme durumu"><i></i></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="a11y-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="a11y-title" onkeydown="if(event.key==='Escape')closeModal('a11y-modal')" onclick="if(event.target===this)closeModal('a11y-modal')">
+        <div class="modal-card a11y-modal-card">
             <div class="modal-header">
                 <div class="modal-title" id="a11y-title">
                     <span class="mi" aria-hidden="true" style="color:#92400E">accessibility_new</span> Erişilebilirlik Ayarları
@@ -2779,70 +4845,90 @@ ${weak.length ? `<div class="no-print"><p><b>Şu konuları tekrar edebilirsin:</
                     <span class="mi" aria-hidden="true">close</span>
                 </button>
             </div>
-            <div class="modal-body">
-                <div class="a11y-grid">
-                    <div class="a11y-row">
-                        <label class="a11y-lbl" for="fs-range"><span>Yazı Boyutu</span><b id="fs-val">%100</b></label>
-                        <input id="fs-range" type="range" min="100" max="200" step="10" value="100" oninput="setP('fs', +this.value)">
-                    </div>
-                    <div class="a11y-row">
-                        <span class="a11y-lbl">Yazı Tipi</span>
-                        <div class="a11y-seg">
-                            <button type="button" data-pf="font" data-pv="Nunito" aria-pressed="true" onclick="setP('font','Nunito')">Nunito</button>
-                            <button type="button" data-pf="font" data-pv="Atkinson Hyperlegible" aria-pressed="false" onclick="setP('font','Atkinson Hyperlegible')">Atkinson Hyperlegible</button>
-                            <button type="button" data-pf="font" data-pv="OpenDyslexic" aria-pressed="false" onclick="setP('font','OpenDyslexic')">OpenDyslexic</button>
+            <div class="modal-body a11y-modal-body">
+                <div class="a11y-cards">
+                    <section class="a11y-setting-card" aria-labelledby="a11y-text-title">
+                        <h3 id="a11y-text-title">Yazı</h3>
+                        <div class="a11y-setting-row a11y-range-row">
+                            <label class="a11y-label" for="fs-range"><span>Yazı Boyutu</span><b id="fs-val">%100</b></label>
+                            <input id="fs-range" type="range" min="100" max="200" step="10" value="100" oninput="setP('fs', +this.value)">
                         </div>
-                    </div>
-                    <div class="a11y-row">
-                        <span class="a11y-lbl">Satır Aralığı</span>
-                        <div class="a11y-seg">
-                            <button type="button" data-pf="lh" data-pv="1.45" aria-pressed="true" onclick="setP('lh',1.45)">Normal</button>
-                            <button type="button" data-pf="lh" data-pv="1.7" aria-pressed="false" onclick="setP('lh',1.7)">Geniş</button>
-                            <button type="button" data-pf="lh" data-pv="2" aria-pressed="false" onclick="setP('lh',2)">Çok Geniş</button>
-                        </div>
-                    </div>
-                    <div class="a11y-row">
-                        <span class="a11y-lbl">Harf Aralığı</span>
-                        <div class="a11y-seg">
-                            <button type="button" data-pf="ls" data-pv="0" aria-pressed="true" onclick="setP('ls',0)">Normal</button>
-                            <button type="button" data-pf="ls" data-pv="0.04" aria-pressed="false" onclick="setP('ls',0.04)">Geniş</button>
-                            <button type="button" data-pf="ls" data-pv="0.08" aria-pressed="false" onclick="setP('ls',0.08)">Çok Geniş</button>
-                        </div>
-                    </div>
-                    <div class="a11y-row">
-                        <span class="a11y-lbl">Kelime Aralığı</span>
-                        <div class="a11y-seg">
-                            <button type="button" data-pf="ws" data-pv="0" aria-pressed="true" onclick="setP('ws',0)">Normal</button>
-                            <button type="button" data-pf="ws" data-pv="0.12" aria-pressed="false" onclick="setP('ws',0.12)">Geniş</button>
-                            <button type="button" data-pf="ws" data-pv="0.24" aria-pressed="false" onclick="setP('ws',0.24)">Çok Geniş</button>
-                        </div>
-                    </div>
-                    <div class="a11y-row">
-                        <span class="a11y-lbl">Tema</span>
-                        <div class="a11y-seg">
-                            <button type="button" data-pf="theme" data-pv="dark" aria-pressed="true" onclick="setP('theme','dark')">Koyu</button>
-                            <button type="button" data-pf="theme" data-pv="light" aria-pressed="false" onclick="setP('theme','light')">Açık</button>
-                            <button type="button" data-pf="theme" data-pv="cream" aria-pressed="false" onclick="setP('theme','cream')">Krem</button>
-                            <button type="button" data-pf="theme" data-pv="hc" aria-pressed="false" onclick="setP('theme','hc')">Yüksek Karşıtlık</button>
-                        </div>
-                    </div>
-                    <div class="a11y-row">
-                        <label class="a11y-toggle" for="chk-calm"><span>Sakin mod (animasyon, konfeti, süs ve ses kapalı)</span><input id="chk-calm" type="checkbox" onchange="setP('calm', this.checked)"></label>
-                        <label class="a11y-toggle" for="chk-ruler"><span>Okuma cetveli</span><input id="chk-ruler" type="checkbox" onchange="setP('ruler', this.checked)"></label>
-                        <label class="a11y-toggle" for="chk-cursor"><span>Büyük imleç</span><input id="chk-cursor" type="checkbox" onchange="setP('cursor', this.checked)"></label>
-                        <label class="a11y-toggle" for="chk-simple"><span>Basit anlatım</span><input id="chk-simple" type="checkbox" onchange="setP('simple', this.checked)"></label>
-                    </div>
+                        <fieldset class="a11y-setting-row">
+                            <legend>Yazı Tipi</legend>
+                            <div class="a11y-segments">
+                                <label class="a11y-option"><input type="radio" name="font" data-pf="font" data-pv="Nunito" checked onchange="setP('font','Nunito')"><span>Nunito</span></label>
+                                <label class="a11y-option"><input type="radio" name="font" data-pf="font" data-pv="Atkinson Hyperlegible" onchange="setP('font','Atkinson Hyperlegible')"><span>Atkinson Hyperlegible</span></label>
+                                <label class="a11y-option"><input type="radio" name="font" data-pf="font" data-pv="OpenDyslexic" onchange="setP('font','OpenDyslexic')"><span>OpenDyslexic</span></label>
+                            </div>
+                        </fieldset>
+                        <fieldset class="a11y-setting-row">
+                            <legend>Satır Aralığı</legend>
+                            <div class="a11y-segments">
+                                <label class="a11y-option"><input type="radio" name="lh" data-pf="lh" data-pv="1.45" checked onchange="setP('lh',1.45)"><span>Normal</span></label>
+                                <label class="a11y-option"><input type="radio" name="lh" data-pf="lh" data-pv="1.7" onchange="setP('lh',1.7)"><span>Geniş</span></label>
+                                <label class="a11y-option"><input type="radio" name="lh" data-pf="lh" data-pv="2" onchange="setP('lh',2)"><span>Çok Geniş</span></label>
+                            </div>
+                        </fieldset>
+                        <fieldset class="a11y-setting-row">
+                            <legend>Harf Aralığı</legend>
+                            <div class="a11y-segments">
+                                <label class="a11y-option"><input type="radio" name="ls" data-pf="ls" data-pv="0" checked onchange="setP('ls',0)"><span>Normal</span></label>
+                                <label class="a11y-option"><input type="radio" name="ls" data-pf="ls" data-pv="0.04" onchange="setP('ls',0.04)"><span>Geniş</span></label>
+                                <label class="a11y-option"><input type="radio" name="ls" data-pf="ls" data-pv="0.08" onchange="setP('ls',0.08)"><span>Çok Geniş</span></label>
+                            </div>
+                        </fieldset>
+                        <fieldset class="a11y-setting-row">
+                            <legend>Kelime Aralığı</legend>
+                            <div class="a11y-segments">
+                                <label class="a11y-option"><input type="radio" name="ws" data-pf="ws" data-pv="0" checked onchange="setP('ws',0)"><span>Normal</span></label>
+                                <label class="a11y-option"><input type="radio" name="ws" data-pf="ws" data-pv="0.12" onchange="setP('ws',0.12)"><span>Geniş</span></label>
+                                <label class="a11y-option"><input type="radio" name="ws" data-pf="ws" data-pv="0.24" onchange="setP('ws',0.24)"><span>Çok Geniş</span></label>
+                            </div>
+                        </fieldset>
+                    </section>
+                    <section class="a11y-setting-card" aria-labelledby="a11y-view-title">
+                        <h3 id="a11y-view-title">Görünüm</h3>
+                        <fieldset class="a11y-setting-row">
+                            <legend>Tema</legend>
+                            <div class="a11y-segments theme-segments">
+                                <label class="a11y-option theme-option"><input type="radio" name="theme" data-pf="theme" data-pv="dark" checked onchange="setP('theme','dark')"><span><i class="theme-swatch theme-dark"></i>Koyu</span></label>
+                                <label class="a11y-option theme-option"><input type="radio" name="theme" data-pf="theme" data-pv="light" onchange="setP('theme','light')"><span><i class="theme-swatch theme-light"></i>Açık</span></label>
+                                <label class="a11y-option theme-option"><input type="radio" name="theme" data-pf="theme" data-pv="cream" onchange="setP('theme','cream')"><span><i class="theme-swatch theme-cream"></i>Krem</span></label>
+                                <label class="a11y-option theme-option"><input type="radio" name="theme" data-pf="theme" data-pv="hc" onchange="setP('theme','hc')"><span><i class="theme-swatch theme-hc"></i>Yüksek Karşıtlık</span></label>
+                            </div>
+                        </fieldset>
+                    </section>
+                    <section class="a11y-setting-card" aria-labelledby="a11y-ease-title">
+                        <h3 id="a11y-ease-title">Kolaylıklar</h3>
+                        <label class="a11y-toggle-row" for="chk-calm">
+                            <span class="a11y-toggle-text"><b>Sakin mod</b><small>Animasyon, konfeti, süs ve sesleri kapatır.</small></span>
+                            <span class="a11y-switch"><input id="chk-calm" type="checkbox" onchange="setP('calm', this.checked)"><i aria-hidden="true"></i></span>
+                        </label>
+                        <label class="a11y-toggle-row" for="chk-ruler">
+                            <span class="a11y-toggle-text"><b>Okuma cetveli</b><small>İmlecin bulunduğu satırı kolay okur.</small></span>
+                            <span class="a11y-switch"><input id="chk-ruler" type="checkbox" onchange="setP('ruler', this.checked)"><i aria-hidden="true"></i></span>
+                        </label>
+                        <label class="a11y-toggle-row" for="chk-cursor">
+                            <span class="a11y-toggle-text"><b>Büyük imleç</b><small>Fare imlecini daha görünür yapar.</small></span>
+                            <span class="a11y-switch"><input id="chk-cursor" type="checkbox" onchange="setP('cursor', this.checked)"><i aria-hidden="true"></i></span>
+                        </label>
+                        <label class="a11y-toggle-row" for="chk-simple">
+                            <span class="a11y-toggle-text"><b>Basit anlatım</b><small>Metinleri daha kısa ve anlaşılır gösterir.</small></span>
+                            <span class="a11y-switch"><input id="chk-simple" type="checkbox" onchange="setP('simple', this.checked)"><i aria-hidden="true"></i></span>
+                        </label>
+                    </section>
                 </div>
             </div>
-            <div class="modal-footer" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+            <div class="modal-footer a11y-modal-footer">
                 <button class="b" type="button" onclick="resetP()"><span class="mi" aria-hidden="true">restart_alt</span> Sıfırla</button>
                 <button class="b o" type="button" onclick="closeModal('a11y-modal')">Kapat <span class="mi" aria-hidden="true">check</span></button>
             </div>
         </div>
     </div>
+    </div>
     <!-- ZOR KELİMELER SÖZLÜĞÜ -->
     <div id="gloss-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="gloss-title" onclick="if(event.target===this)closeModal('gloss-modal')">
-        <div class="modal-card wide">
+        <div class="modal-card gloss-modal-card">
             <div class="modal-header">
                 <div class="modal-title" id="gloss-title">
                     <span class="mi" aria-hidden="true" style="color:#92400E">menu_book</span> Zor Kelimeler Sözlüğü
@@ -2851,10 +4937,10 @@ ${weak.length ? `<div class="no-print"><p><b>Şu konuları tekrar edebilirsin:</
                     <span class="mi" aria-hidden="true">close</span>
                 </button>
             </div>
-            <div class="modal-body">
+            <div class="modal-body gloss-modal-body">
                 <dl class="gloss-list" id="gloss-list-container"></dl>
             </div>
-            <div class="modal-footer">
+            <div class="modal-footer gloss-modal-footer">
                 <button class="b o" type="button" onclick="closeModal('gloss-modal')">Kapat <span class="mi" aria-hidden="true">check</span></button>
             </div>
         </div>
